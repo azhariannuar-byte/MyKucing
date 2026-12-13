@@ -1,12 +1,12 @@
 {
-  "name": "MyKucing",
+  "name": "MyKucing — Cat Care",
   "short_name": "MyKucing",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F6F8F7",
-  "theme_color": "#14532D",
-  "description": "Every cat deserves to be cared for. By Teman Kasih Care Services.",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
+  "description": "A warm, simple home for your cats’ everyday care. By Teman Kasih Care Services.",
   "icons": [
     {
       "src": "./assets/icon-192.png",

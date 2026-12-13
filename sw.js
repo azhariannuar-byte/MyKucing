@@ -1,16 +1,33 @@
-const CACHE_NAME = "mykucing-cache-v1.0.2";
-const CORE = ["./", "./index.html", "./app.js?v=1.0.2", "./manifest.json", "./assets/mykucing-logo.png", "./assets/icon-192.png", "./assets/icon-512.png"];
+const CACHE_NAME = "mykucing-cache-v2.0.0";
+const CORE = [
+  "./",
+  "./index.html",
+  "./app.js?v=2.0.0",
+  "./manifest.json",
+  "./assets/mykucing-logo.png",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png"
+];
 self.addEventListener("install", event => {
- event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", event => {
- event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("mykucing-cache-")&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key.startsWith("mykucing-cache-") && key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
 });
 self.addEventListener("fetch", event => {
- const req=event.request;
- if(req.method!=="GET"||new URL(req.url).origin!==self.location.origin)return;
- event.respondWith(caches.match(req).then(hit=>hit||fetch(req).then(res=>{
-  if(res.ok&&res.type==="basic"){const copy=res.clone();caches.open(CACHE_NAME).then(c=>c.put(req,copy));}
-  return res;
- }).catch(()=>caches.match("./index.html"))));
+  const request = event.request;
+  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  event.respondWith(
+    caches.match(request).then(cached => cached || fetch(request).then(response => {
+      if (response.ok && response.type === "basic") {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      }
+      return response;
+    }).catch(() => caches.match("./index.html")))
+  );
 });
