@@ -1,4 +1,4 @@
-# MyKucing v1.0.0
+# MyKucing v1.0.1
 
 A fresh, lightweight, mobile-first PWA for multi-cat households.
 
@@ -13,7 +13,7 @@ A fresh, lightweight, mobile-first PWA for multi-cat households.
 - JSON export/import backup.
 - AI placeholder functions are exposed but deliberately inactive until a secure server-side gateway is connected.
 - Nearby vet actions open map searches. No fabricated clinic names, phone numbers or hours.
-- Minimal service worker cache `mykucing-cache-v1.0.0`.
+- Minimal service worker cache `mykucing-cache-v1.0.1`.
 
 ## Important engineering decisions
 1. Google proposed localStorage for every record. This was not adopted for photo-bearing records because localStorage is synchronous and quota-limited. IndexedDB is used for records/photos; localStorage is reserved for preferences and small licence metadata.
