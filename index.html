@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./assets/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png"><link rel="icon" type="image/png" href="./assets/icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MyKucing 2.2</title>
+<title>MyKucing 2.0</title>
 <style>
 :root{
  color-scheme:light;--bg:#FAF7F2;--surface:#FFFFFF;--surface2:#F6F1E9;--text:#292524;--muted:#78716C;--line:#EAE4DC;
@@ -93,47 +93,43 @@ main{width:100%;padding:8px 16px 26px}
 @media(max-width:380px){header{flex-wrap:wrap}.brand{flex:1 1 100%}.header-actions{margin-left:auto}.brand small{max-width:210px}}
 @media(max-width:370px){.brand small{max-width:160px}.brand strong{font-size:17px}.greeting{max-width:90px;padding:6px 8px;font-size:10px}.header-actions{gap:5px}.welcome h1{font-size:23px}.stat{padding:10px 8px}.stat strong{font-size:17px}}
 
-.care-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;margin:4px 0 18px}
-.care-summary span{display:block;color:var(--muted);font-size:11px}.care-summary strong{display:block;font-size:23px;margin-top:3px}
-.vet-guide{padding:14px;margin-top:18px}.vet-guide summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}.vet-guide summary::-webkit-details-marker{display:none}.vet-guide summary strong{font-size:14px}.vet-guide summary span{font-size:10px;color:var(--muted);background:var(--surface2);padding:5px 9px;border-radius:999px}
-.guide-items{display:grid;gap:12px;margin:14px 0}.guide-items strong{font-size:12px;color:var(--primary)}.guide-items p{margin:3px 0 0;color:var(--muted);font-size:11px;line-height:1.55}
-.month-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:12px 0}
-.month-nav strong{text-align:center;font-size:14px;white-space:nowrap}
-.spend-totals{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 16px}
-.spend-totals .stat{padding:13px}.spend-totals .stat strong{font-size:20px}
-.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
-.choice-chip{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:999px;padding:8px 12px;font-size:11px;font-weight:700;white-space:nowrap}
-.choice-chip.selected{border-color:var(--primary);background:var(--soft);color:var(--primary)}
-.modal .dialog{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
-.form-hint{font-size:10px;color:var(--muted);margin:5px 0}
-.amount-input{font-size:28px!important;font-weight:800;letter-spacing:-1px;min-height:60px!important;background:var(--surface)!important}
-.care-record{display:flex;flex-direction:column;gap:8px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-.care-record-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.care-record-title{font-size:13px;font-weight:800}.care-record-meta{font-size:11px;color:var(--muted);line-height:1.5}
-.care-record-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.btn.soft{background:var(--surface2);border-color:var(--line);color:var(--text)}
-:root{--primary:#3B6E52}
-:root[data-theme="dark"]{--primary:#5FA07C}
-@media(max-width:370px){.month-nav{gap:4px}.month-nav .btn{padding:8px 9px;font-size:10px}.month-nav strong{font-size:12px}.spend-totals .stat strong{font-size:17px}}
+/* v2.2.2 balanced two-row header */
+.app-header{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;padding:14px 16px 10px}
+.app-header .brand{width:100%;flex:0 0 auto;min-width:0}
+.app-header .brand-copy{min-width:0;flex:1}
+.app-header .brand small{max-width:none;white-space:nowrap;overflow:hidden;text-overflow:clip;font-size:10px}
+.header-actions{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.greeting{max-width:none;min-width:0;flex:0 1 auto;overflow:visible;text-overflow:clip;white-space:nowrap}
+.header-controls{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:0 0 auto}
+.icon-btn{width:40px;height:40px;min-width:40px;flex:0 0 40px;border-radius:999px;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.icon-btn svg{width:19px;height:19px;stroke-width:1.75}
+.icon-btn:hover{background:var(--surface2);border-color:var(--primary);transform:translateY(-1px)}
+.language-toggle{height:40px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface);display:inline-flex;align-items:center;gap:1px;box-shadow:var(--shadow);white-space:nowrap}
+.language-toggle span{font-size:11px;color:var(--muted);opacity:.65}
+.language-toggle button{height:32px;min-width:34px;padding:0 9px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:11px;font-weight:800;line-height:1}
+.language-toggle button.active{background:var(--primary);color:var(--primary-ink)}
+@media(max-width:370px){.app-header{gap:10px}.app-header .brand small{font-size:9px}.header-controls{gap:5px}.language-toggle button{min-width:30px;padding:0 7px}.icon-btn{width:40px;height:40px;min-width:40px;flex-basis:40px}.greeting{font-size:10px;padding:6px 9px}}
 
-
-:root{--surface2:#EFECE6;--primary:#3B6E52}
-:root[data-theme="dark"]{--surface2:#2E2A27;--primary:#5FA07C}
-.greeting{max-width:none;overflow:visible;text-overflow:clip;flex:0 0 auto}
-@media(max-width:410px){header{flex-wrap:wrap}.brand{flex:1 1 100%}.header-actions{width:100%;justify-content:space-between}.greeting{flex:1;text-align:left}}
 </style>
 </head>
 <body>
 <div class="app-shell">
-<header>
+<header class="app-header">
  <div class="brand">
   <span class="brand-badge"><img src="./assets/mykucing-logo.png" alt="MyKucing logo"></span>
-  <div><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
+  <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
   <span id="ownerGreeting" class="greeting">Hello</span>
-  <button class="icon-btn" id="themeBtn" aria-label="Switch day or night mode" title="Switch theme"><svg id="themeSvg" viewBox="0 0 24 24"><path d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button>
-  <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L8 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.7v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  <div class="header-controls" aria-label="App controls">
+   <div class="language-toggle" role="group" aria-label="Language">
+    <button type="button" id="langTopEN" aria-label="English" aria-pressed="true">EN</button>
+    <span aria-hidden="true">|</span>
+    <button type="button" id="langTopBM" aria-label="Bahasa Melayu" aria-pressed="false">BM</button>
+   </div>
+   <button class="icon-btn" id="themeBtn" aria-label="Switch day or night mode" title="Switch theme"><svg id="themeSvg" viewBox="0 0 24 24"><path d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button>
+   <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.1 13.8a7.4 7.4 0 0 0 0-3.6l1.45-1.12-1.45-2.5-1.75.7a7.3 7.3 0 0 0-3.1-1.8L14 3.7h-4l-.25 1.78a7.3 7.3 0 0 0-3.1 1.8l-1.75-.7-1.45 2.5 1.45 1.12a7.4 7.4 0 0 0 0 3.6l-1.45 1.12 1.45 2.5 1.75-.7a7.3 7.3 0 0 0 3.1 1.8L10 20.3h4l.25-1.78a7.3 7.3 0 0 0 3.1-1.8l1.75.7 1.45-2.5-1.45-1.12Z"/></svg></button>
+  </div>
  </div>
 </header>
 <main>
@@ -154,25 +150,14 @@ main{width:100%;padding:8px 16px 26px}
   <div id="allCats" class="cat-grid"></div>
  </section>
  <section id="panel-care" class="panel">
-  <div class="section-head"><div><h2 data-i18n="careTitle">Care log & reminders</h2><p data-i18n="careSub">Keep track of what you have done and what is coming next.</p></div><button class="btn primary" data-action="add-care" data-i18n="logCare">+ Log care</button></div>
-  <div class="care-summary card"><div><span data-i18n="nextCare">Next care to do</span><strong id="careDueSummary">0</strong></div><div><span data-i18n="careHistory">Care records</span><strong id="careHistorySummary">0</strong></div></div>
-  <div class="section-head"><div><h2 data-i18n="upcomingCare">Upcoming care</h2><p data-i18n="upcomingSub">Based on dates you have entered.</p></div></div>
+  <div class="section-head"><div><h2 data-i18n="careTitle">Health & care</h2><p data-i18n="careSub">Vaccination, deworming, medication and vet visits.</p></div><button class="btn primary" data-action="add-care" data-i18n="addReminder"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M12 5v14M5 12h14"/></svg>Add reminder</button></div>
   <div id="careList" class="list"></div>
-  <details class="vet-guide card" open>
-   <summary><strong data-i18n="vetGuide">Vet care guide</strong><span data-i18n="generalGuide">General reference</span></summary>
-   <div class="guide-items">
-    <div><strong data-i18n="fleaGuideTitle">Flea & tick</strong><p data-i18n="fleaGuide">Most spot-on treatments last 30 days. Some extended formulas last 60–90 days. Apply to the back of the neck where your cat cannot lick. Check the product instructions or confirm with your vet.</p></div>
-    <div><strong data-i18n="wormGuideTitle">Deworming</strong><p data-i18n="wormGuide">Adult indoor cats commonly follow a 90-day (3-month) schedule. Kittens and outdoor cats may need closer intervals advised by your vet.</p></div>
-    <div><strong data-i18n="vaxGuideTitle">Vaccination & grooming</strong><p data-i18n="vaxGuide">Follow your clinic’s booster card for annual vaccines. Keep nail trims and ear checks gentle and stress-free.</p></div>
-   </div>
-   <p class="notice" data-i18n="vetGuideDisclaimer">General care guidance only. Always confirm specific treatment intervals and dosages with your veterinarian.</p>
-  </details>
+  <p class="notice" data-i18n="careNote">Reminder status is based only on dates and schedules entered by you. MyKucing does not create veterinary schedules.</p>
  </section>
  <section id="panel-expenses" class="panel">
-  <div class="section-head"><div><h2 data-i18n="expenses">Spend</h2><p data-i18n="expensesSub">See what you spend on your cats.</p></div><button class="btn primary" data-action="add-expense" data-i18n="addExpense">+ Add expense</button></div>
-  <div class="month-nav"><button class="btn" id="monthPrev" type="button">‹ <span data-i18n="prev">Prev</span></button><strong id="selectedMonthLabel">December 2026</strong><button class="btn" id="monthNext" type="button"><span data-i18n="next">Next</span> ›</button></div>
-  <div class="spend-totals"><div class="stat"><span data-i18n="selectedMonthTotal">Selected month</span><strong id="expenseTotal">RM0.00</strong></div><div class="stat"><span id="yearTotalLabel">This year (2026)</span><strong id="yearExpenseTotal">RM0.00</strong></div></div>
-  <div class="card ai-dropzone" style="margin:0 0 14px"><strong data-i18n="scanReceiptTitle">Scan Receipt or Shopee Screenshot</strong><p data-i18n="scanReceiptSub">Coming Soon · AI-assisted expense extraction</p><button type="button" class="btn" id="scanExpenseBtn" data-i18n="comingSoon">Coming Soon</button></div>
+  <div class="section-head"><div><h2 data-i18n="expenses">Expenses</h2><p data-i18n="expensesSub">Track cat-specific or shared household spending.</p></div><button class="btn primary" data-action="add-expense" data-i18n="addExpense"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M12 5v14M5 12h14"/></svg>Add expense</button></div>
+  <div class="stat" style="margin-bottom:12px"><span data-i18n="monthSpend">This month</span><strong id="expenseTotal">RM0.00</strong></div>
+  <div class="card ai-dropzone" style="padding:18px;margin:0 0 14px;border:1px dashed var(--green);background:var(--surface2);text-align:center"><strong>Scan Receipt or Shopee Screenshot</strong><p style="color:var(--muted);margin:5px 0 10px;font-size:13px">Coming Soon · AI-assisted expense extraction</p><button type="button" class="btn" id="scanExpenseBtn">Coming Soon</button></div>
   <div id="expenseList" class="list"></div>
  </section>
  <section id="panel-explore" class="panel">
@@ -217,16 +202,16 @@ main{width:100%;padding:8px 16px 26px}
 <div class="modal" id="settingsModal" aria-hidden="true"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
  <div class="dialog-head"><h2 id="settingsTitle" data-i18n="settings">Settings</h2><button class="close" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="field"><label data-i18n="ownerName">Your name</label><input id="ownerInput" maxlength="60" autocomplete="name"><button class="btn primary" id="saveOwnerBtn" type="button" style="margin-top:8px" data-i18n="saveOwner">Save name</button></div>
- <div class="field"><label data-i18n="licenseLabel">TKC Commercial Access Key</label><input id="licenseInput" placeholder="TKC-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters"></div>
- <div class="toolbar"><button class="btn primary" id="activateLicense" type="button" data-i18n="activateKey">Activate key</button><span class="pill trial-pill" id="licenseStatus" data-i18n="trial">Trial</span></div>
- <div class="notice" id="licenseDetails" data-i18n="licenseDetails">Not activated · Key format check only; server verification is not connected.</div>
- <p class="notice" data-i18n="browserLock">Browser lock: use your main Safari or Chrome browser. Avoid Private / Incognito mode. Browser data can be lost when site data is cleared.</p>
+ <div class="field"><label>TKC Commercial Access Key</label><input id="licenseInput" placeholder="TKC-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters"></div>
+ <div class="toolbar"><button class="btn primary" id="activateLicense" type="button">Activate key</button><span class="pill trial-pill" id="licenseStatus">Trial</span></div>
+ <div class="notice" id="licenseDetails">Not activated · Key format check only; server verification is not connected.</div>
+ <p class="notice">Browser lock: use your main Safari or Chrome browser. Avoid Private / Incognito mode. Browser data can be lost when site data is cleared.</p>
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
- <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Save backup</button><label class="btn" for="importFile" data-i18n="importData">Upload data</label><input type="file" id="importFile" accept="application/json,.json" hidden></div>
+ <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="supportLabel">After-sales support</span>: temankasihcare@gmail.com<br>Version 2.2.0 · Teman Kasih Care Services (SSM AS0517732-W)</p>
+ <p class="notice">After-sales support: temankasihcare@gmail.com<br>Version 2.0.0 · Teman Kasih Care Services (SSM AS0517732-W)</p>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="./app.js?v=2.2.0" defer></script>
+<script src="./app.js?v=2.2.2" defer></script>
 </body></html>
