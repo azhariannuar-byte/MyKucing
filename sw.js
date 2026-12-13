@@ -1,8 +1,8 @@
-const CACHE_NAME = "mykucing-cache-v2.0.0";
+const CACHE_NAME = "mykucing-cache-v2.2.0";
 const CORE = [
   "./",
   "./index.html",
-  "./app.js?v=2.0.0",
+  "./app.js?v=2.2.0",
   "./manifest.json",
   "./assets/mykucing-logo.png",
   "./assets/icon-192.png",
