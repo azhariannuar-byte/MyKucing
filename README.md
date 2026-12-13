@@ -24,3 +24,13 @@ A fresh, lightweight, mobile-first PWA for multi-cat households.
 
 ## Deploy
 Upload `index.html`, `app.js`, `manifest.json`, `sw.js`, and the complete `assets/` folder to the root of a new GitHub repository named `MyKucing`. Enable GitHub Pages from `main` / root.
+
+## v1.0.1 mobile UI fixes
+- Removed accidental literal `\\n` sequences from the HTML.
+- Added responsive two-row mobile header so the Settings gear stays beside the theme and language controls.
+- Standardised primary green and badge colours for Day and Night themes.
+- Made the owner greeting update and persist while the name is entered in Settings.
+- Synced EN/BM active states between the header and Settings; translated the header tagline.
+- Rewrote BM interface copy in everyday Malaysian Malay.
+- Moved the Home hero and three summary cards inside the Home tab panel.
+- Updated the Settings version label and service-worker cache to v1.0.1.
