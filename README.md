@@ -1,4 +1,4 @@
-# MyKucing v1.0.1
+# MyKucing v1.0.2
 
 A fresh, lightweight, mobile-first PWA for multi-cat households.
 
@@ -13,7 +13,7 @@ A fresh, lightweight, mobile-first PWA for multi-cat households.
 - JSON export/import backup.
 - AI placeholder functions are exposed but deliberately inactive until a secure server-side gateway is connected.
 - Nearby vet actions open map searches. No fabricated clinic names, phone numbers or hours.
-- Minimal service worker cache `mykucing-cache-v1.0.1`.
+- Minimal service worker cache `mykucing-cache-v1.0.2`.
 
 ## Important engineering decisions
 1. Google proposed localStorage for every record. This was not adopted for photo-bearing records because localStorage is synchronous and quota-limited. IndexedDB is used for records/photos; localStorage is reserved for preferences and small licence metadata.
@@ -34,3 +34,9 @@ Upload `index.html`, `app.js`, `manifest.json`, `sw.js`, and the complete `asset
 - Rewrote BM interface copy in everyday Malaysian Malay.
 - Moved the Home hero and three summary cards inside the Home tab panel.
 - Updated the Settings version label and service-worker cache to v1.0.1.
+
+## v1.0.2 Android follow-up
+- Replaced narrow-screen header flex layout with a four-column grid so the owner greeting, language switch, theme button and Settings button remain on one row.
+- Added an explicit Save name button; typing still auto-saves the owner name.
+- Added app.js cache-busting and service-worker registration with `updateViaCache: none` plus an update check.
+- Settings version label and cache name updated to v1.0.2.

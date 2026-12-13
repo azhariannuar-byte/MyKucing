@@ -75,14 +75,14 @@ $('#formModal').addEventListener('click',e=>{if(e.target.id==='formModal')modal(
 $('#themeBtn').addEventListener('click',()=>setTheme(theme==='dark'?'light':'dark'));
 $('#headEN').addEventListener('click',()=>setLang('en'));$('#headBM').addEventListener('click',()=>setLang('bm'));
 $('#activateLicense').addEventListener('click',()=>{const r=validateLocalLicense($('#licenseInput').value);if(!r.valid){toast('Use TKC-XXXX-XXXX-XXXX format.');return;}localStorage.setItem('mykucing_license_v1',JSON.stringify({status:'local-format-accepted',key:r.key,activatedAt:today(),verification:'local-only'}));refreshLicense();toast('Key format accepted on this device only.');});
-$('#settingsBtn').addEventListener('click',()=>{$('#ownerInput').value=localStorage.getItem(PREF.owner)||'';$('#settingsModal').classList.add('open');$('#settingsModal').setAttribute('aria-hidden','false');refreshLicense();});
+$('#settingsBtn').addEventListener('click',()=>{$('#ownerInput').value=localStorage.getItem(PREF.owner)||'';updateOwnerGreeting();$('#settingsModal').classList.add('open');$('#settingsModal').setAttribute('aria-hidden','false');refreshLicense();});
 $('#settingsModal').addEventListener('click',e=>{if(e.target.id==='settingsModal'||e.target.closest('[data-close]')){$('#settingsModal').classList.remove('open');$('#settingsModal').setAttribute('aria-hidden','true');}});
-$('#ownerInput').addEventListener('input',setOwner);$('#ownerInput').addEventListener('change',setOwner);
+$('#ownerInput').addEventListener('input',setOwner);$('#ownerInput').addEventListener('change',setOwner);$('#saveOwnerBtn').addEventListener('click',()=>{setOwner();toast(lang==='bm'?'Nama berjaya disimpan.':'Name saved.');});
 $('#langEN').addEventListener('click',()=>setLang('en'));$('#langBM').addEventListener('click',()=>setLang('bm'));
 $('#scanExpenseBtn').addEventListener('click',async()=>{const r=await scanExpenseImagePlaceholder(null);toast(r.message);});
 $('#scanProductBtn').addEventListener('click',async()=>{const r=await analyzeProductLabelPlaceholder(null);toast(r.message);});
 $('#exportBtn').addEventListener('click',()=>exportBackup().catch(e=>toast(e.message)));
 $('#importFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)importBackup(f).catch(err=>toast(err.message));e.target.value='';});
-async function start(){setTheme(theme);setLang(lang);updateOwnerGreeting();db=await openDB();refreshLicense();await render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+async function start(){setTheme(theme);setLang(lang);updateOwnerGreeting();db=await openDB();refreshLicense();await render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});}
 start().catch(err=>{console.error(err);toast('Storage is unavailable in this browser.');});
 })();

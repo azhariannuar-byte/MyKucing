@@ -1,5 +1,5 @@
-const CACHE_NAME = "mykucing-cache-v1.0.1";
-const CORE = ["./", "./index.html", "./app.js", "./manifest.json", "./assets/mykucing-logo.png", "./assets/icon-192.png", "./assets/icon-512.png"];
+const CACHE_NAME = "mykucing-cache-v1.0.2";
+const CORE = ["./", "./index.html", "./app.js?v=1.0.2", "./manifest.json", "./assets/mykucing-logo.png", "./assets/icon-192.png", "./assets/icon-512.png"];
 self.addEventListener("install", event => {
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
 });
