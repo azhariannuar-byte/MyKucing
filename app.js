@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const APP_VERSION = '2.4.7';
+const APP_VERSION = '2.4.8';
 const TERMS_KEY='mykucing_terms_accepted_v1';
 let termsLanguage='bm';
 const DB_NAME='mykucing_local_v2', DB_VERSION=1, STORE_NAME='records';
@@ -265,6 +265,33 @@ async function renderUnsafe(){
   return 2;
  };
  homeEntries.sort((a,b)=>urgency(a)-urgency(b)||String(a.items[0].dueDate||'').localeCompare(String(b.items[0].dueDate||'')));
+ // Home alert banner: only active overdue/due-today care and 1–3 day / depleted restock items.
+ const alertItems=homeEntries.flatMap(entry=>entry.items.map(item=>({items:[item],grouped:false}))).map(entry=>{
+  const item=entry.items[0],isRestock=!!item.autoRestockProductId;
+  const stockDays=isRestock&&item.estimatedFinishDate?daysFromToday(item.estimatedFinishDate):null;
+  const dueDays=daysFromToday(item.dueDate);
+  let tone='',message='',priority=9;
+  if(isRestock&&stockDays!==null&&stockDays<=0){tone='urgent';priority=0;message=lang==='bm'?(stockDays===0?'habis hari ini':'stok habis'):(stockDays===0?'runs out today':'out of stock');}
+  else if(isRestock&&stockDays!==null&&stockDays>=1&&stockDays<=3){tone='warning';priority=3;message=lang==='bm'?'stok hampir habis':'stock running low';}
+  else if(!isRestock&&dueDays!==null&&dueDays<0){tone='urgent';priority=1;message=lang==='bm'?'dah terlepas':'overdue';}
+  else if(!isRestock&&dueDays===0){tone='warning';priority=2;message=lang==='bm'?'perlu hari ini':'due today';}
+  if(!tone)return null;
+  let label=item.title||item.type||t('careRecord');
+  if(isRestock){const product=products.find(p=>p.id===item.autoRestockProductId);if(product){const rawType=String(product.type||'').toLowerCase();const type=rawType.includes('dry')?t('dryFood'):rawType.includes('wet')?t('wetFood'):rawType.includes('litter')?t('catLitter'):(product.type||(lang==='bm'?'Stok':'Stock'));const descriptor=product.brand||product.name;label=descriptor?`${type} (${descriptor})`:type;}else label=String(label).replace(/^Restock:\s*/i,'');}
+  return {item,tone,message,label,priority};
+ }).filter(Boolean).sort((a,b)=>a.priority-b.priority);
+ const alertBanner=$('#homeAlertBanner');
+ const dismissedToday=storageGet('mykucing_home_alert_dismissed_v1')===today();
+ if(alertBanner){
+  if(alertItems.length&&!dismissedToday){
+   const top=alertItems[0],remaining=alertItems.length-1;
+   const summary=`${top.label} ${top.message}${remaining>0?(lang==='bm'?` · +${remaining} lagi`:` · +${remaining} more`):''}`;
+   const text=$('#homeAlertText');if(text)text.textContent=summary;
+   alertBanner.className=`home-alert-banner ${top.tone}`;alertBanner.hidden=false;
+   const check=$('#homeAlertCheck'),dismiss=$('#homeAlertDismiss');if(check)check.textContent=lang==='bm'?'Semak':'Check';
+   if(dismiss)dismiss.setAttribute('aria-label',lang==='bm'?'Tutup peringatan':'Dismiss alert');
+  }else alertBanner.hidden=true;
+ }
  const homeRowHTML=entry=>{
   const x=entry.items[0],days=daysFromToday(x.dueDate),stockDays=x.autoRestockProductId?daysFromToday(x.estimatedFinishDate):null;
   const isUrgentStock=!!x.autoRestockProductId&&stockDays!==null&&stockDays<=0;
@@ -277,7 +304,7 @@ async function renderUnsafe(){
    const individuals=entry.items.map(item=>`<div class="home-care-individual"><span>${esc(catLabel(item.catId,rows))}</span><button class="btn tiny" data-done="${esc(item.id)}">${t('done')}</button></div>`).join('');
    return `<details class="home-care-group"><summary class="list-row home-care-row"><div class="list-main"><strong>${esc(x.title||x.type||t('careRecord'))}</strong><small>${esc(x.type||'')} · ${esc(x.dueDate)}</small></div><span class="pill">${esc(countLabel)}</span><span class="countdown ${status}">${esc(pill)}</span></summary><div class="home-care-group-actions"><button class="btn tiny primary" data-done-all="${entry.items.map(item=>esc(item.id)).join(',')}">${lang==='bm'?'Selesai semua':'Done all'}</button><div class="home-care-individuals">${individuals}</div></div></details>`;
   }
-  return `<div class="list-row home-care-row"><div class="list-main"><strong>${esc(x.title||x.type||t('careRecord'))}</strong><small>${esc(catLabel(x.catId,rows))} · ${esc(x.type||'')} · ${esc(x.dueDate)}</small></div><span class="countdown ${status}">${esc(pill)}</span><button class="btn tiny" data-done="${esc(x.id)}">${t('done')}</button></div>`;
+  return `<div class="list-row home-care-row"><div class="list-main"><strong>${esc(x.title||x.type||t('careRecord'))}</strong><small>${esc(catLabel(x.catId,rows))} · ${esc(x.type||'')} · ${esc(displayDate||'')}</small></div><span class="countdown ${status}">${esc(pill)}</span><button class="btn tiny" data-done="${esc(x.id)}">${t('done')}</button></div>`;
  };
  putHTML('homeCare',homeEntries.slice(0,3).map(homeRowHTML).join('')||empty(t('noUpcoming')));
  const viewAllButton=$('#homeCareViewAll');if(viewAllButton){const label=lang==='bm'?'Lihat semua':'View all';viewAllButton.textContent=`${label} (${homeEntries.length})`;viewAllButton.setAttribute('aria-label',`${label}, ${homeEntries.length}`);}
@@ -433,6 +460,8 @@ document.addEventListener('click',async e=>{const tab=e.target.closest('[data-ta
 on('#itemForm','submit',async e=>{e.preventDefault();const form=e.currentTarget;if(form.dataset.saving==='true')return;form.dataset.saving='true';const saveButton=form.querySelector('button[type=submit]');if(saveButton){saveButton.disabled=true;saveButton.setAttribute('aria-busy','true');}try{await submitForm(e);}catch(err){console.error('MyKucing save failed:',err);toast(err.message||'Could not save record.');}finally{form.dataset.saving='false';if(saveButton){saveButton.disabled=false;saveButton.removeAttribute('aria-busy');}}});
 on('#spendToggle','click',()=>{const panel=$('#homeSpendBreakdown'),btn=$('#spendToggle');if(!panel||!btn)return;const open=panel.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.textContent=open?t('hideBreakdown'):t('showBreakdown');});
 on('#stockToggle','click',()=>{const panel=$('#homeStockWrap'),btn=$('#stockToggle');if(!panel||!btn)return;panel.hidden=!panel.hidden;panel.classList.toggle('open',!panel.hidden);btn.setAttribute('aria-expanded',String(!panel.hidden));btn.textContent=!panel.hidden?t('hideStock'):t('showStock');});
+on('#homeAlertCheck','click',()=>$('#homeCareHeading')?.scrollIntoView({behavior:'smooth',block:'start'}));
+on('#homeAlertDismiss','click',()=>{storageSet('mykucing_home_alert_dismissed_v1',today());const banner=$('#homeAlertBanner');if(banner)banner.hidden=true;});
 document.addEventListener('click',e=>{const step=e.target.closest('[data-month-step]');if(step){const [y,m]=selectedSpendMonth.split('-').map(Number),d=new Date(y,m-1+Number(step.dataset.monthStep),1),current=new Date();if(d<=new Date(current.getFullYear(),current.getMonth(),1)){selectedSpendMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;render().catch(console.error);}return;}const dot=e.target.closest('[data-tip-dot]');if(dot){const slider=$('#tipSlider'),index=Number(dot.dataset.tipDot),slide=slider?.children[index];slide?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});$$('[data-tip-dot]').forEach((b,i)=>b.classList.toggle('active',i===index));}});
 const tipSlider=$('#tipSlider');if(tipSlider){let tipScrollFrame=false;tipSlider.addEventListener('scroll',()=>{if(tipScrollFrame)return;tipScrollFrame=true;requestAnimationFrame(()=>{const index=Math.round(tipSlider.scrollLeft/Math.max(1,tipSlider.clientWidth));$$('[data-tip-dot]').forEach((b,i)=>b.classList.toggle('active',i===index));tipScrollFrame=false;});},{passive:true});}
 
