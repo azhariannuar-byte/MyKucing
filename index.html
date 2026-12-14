@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.7.7">
-<link rel="icon" href="./assets/icon-192.png?v=2.7.7">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.7"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.7"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.7.8">
+<link rel="icon" href="./assets/icon-192.png?v=2.7.8">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.8"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -255,7 +255,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.7" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.8" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -388,7 +388,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="toolbar" style="margin-top:8px"><button class="btn" id="downloadAllCatsVetSummary" type="button">Muat Turun Ringkasan Vet (Semua Kucing)</button></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.7 · Teman Kasih Care Services (<span style="white-space: nowrap;">SSM AS0517732-W</span>)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.8 · Teman Kasih Care Services (<span style="white-space: nowrap;">SSM AS0517732-W</span>)</p>
 </div></div>
 <div class="modal" id="termsModal" aria-hidden="true"><div class="dialog terms-dialog" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
  <div class="toolbar" style="justify-content:flex-end;margin-top:0"><button class="btn" type="button" id="termsLangEN">EN</button><button class="btn" type="button" id="termsLangBM">BM</button></div>
@@ -425,7 +425,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
 .inline-picker-options button{text-align:left;justify-content:flex-start}
 .inline-picker-search{width:100%;margin:0 0 8px}
 </style>
-\n<script src="./app.js?v=2.7.7" defer></script>
+\n<script src="./app.js?v=2.7.8" defer></script>
 
 <style id="v252-passport-memory-overflow">
 /* v2.6.1 passport contrast, AI memory card and narrow-screen overflow */
@@ -466,12 +466,13 @@ body,button{font-variant-ligatures:none;font-feature-settings:"liga" 0}
 .home-alert-text strong{font-weight:800!important;opacity:1!important;color:#991B1B!important}
 :root[data-theme="dark"] .home-alert-text strong{color:#FECACA!important}
 </style>
-<style id="v277-period-slider-month-fit">
-/* Keep year, full month name, and All visible on narrow Android screens. */
+<style id="v278-period-slider-alignment">
+/* Full-width period bar; center all controls and distribute the three groups evenly. */
 .period-slider{
- display:grid!important;
- grid-template-columns:minmax(0,.92fr) minmax(0,1.22fr) auto!important;
+ display:flex!important;
+ flex-direction:row!important;
  align-items:center!important;
+ justify-content:space-between!important;
  gap:4px!important;
  width:100%!important;
  max-width:100%!important;
@@ -481,46 +482,58 @@ body,button{font-variant-ligatures:none;font-feature-settings:"liga" 0}
  overflow:visible!important;
 }
 .period-slider .care-period-control{
- display:grid!important;
- grid-template-columns:26px minmax(0,1fr) 26px!important;
+ display:inline-flex!important;
+ flex-direction:row!important;
  align-items:center!important;
- justify-content:stretch!important;
- gap:2px!important;
- width:100%!important;
+ justify-content:center!important;
+ gap:6px!important;
+ flex:0 1 auto!important;
+ width:auto!important;
  min-width:0!important;
- flex:none!important;
+ margin:0!important;
 }
 .period-slider .care-period-control strong{
  display:block!important;
+ flex:0 1 auto!important;
  min-width:0!important;
- width:100%!important;
- padding:0!important;
+ width:auto!important;
+ line-height:1!important;
  margin:0!important;
- font-size:clamp(10px,3.1vw,12px)!important;
- line-height:1.15!important;
+ padding:0!important;
  text-align:center!important;
  white-space:nowrap!important;
  overflow:visible!important;
 }
 .period-slider .care-period-control .btn{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ flex:0 0 26px!important;
  width:26px!important;
  min-width:26px!important;
  max-width:26px!important;
+ min-height:28px!important;
  padding:3px 0!important;
- font-size:12px!important;
+ line-height:1!important;
+ margin:0!important;
 }
 .period-slider .care-all-toggle{
- justify-self:end!important;
- min-width:0!important;
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ flex:0 0 auto!important;
+ align-self:center!important;
  white-space:nowrap!important;
+ margin:0!important;
  padding:4px 7px!important;
+ line-height:1!important;
  font-size:12px!important;
 }
 @media(max-width:390px){
- .period-slider{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) auto!important;gap:3px!important;padding:4px 5px!important}
- .period-slider .care-period-control{grid-template-columns:23px minmax(0,1fr) 23px!important;gap:1px!important}
- .period-slider .care-period-control .btn{width:23px!important;min-width:23px!important;max-width:23px!important}
- .period-slider .care-period-control strong{font-size:10.5px!important;letter-spacing:-.2px}
+ .period-slider{gap:3px!important;padding:4px 5px!important}
+ .period-slider .care-period-control{gap:4px!important}
+ .period-slider .care-period-control .btn{flex-basis:23px!important;width:23px!important;min-width:23px!important;max-width:23px!important}
+ .period-slider .care-period-control strong{font-size:11px!important;letter-spacing:-.2px}
  .period-slider .care-all-toggle{padding:4px 6px!important;font-size:11px!important}
 }
 </style>
