@@ -1,5 +1,6 @@
 (() => {
 'use strict';
+const APP_VERSION = '2.3.1';
 const DB_NAME='mykucing_local_v2', DB_VERSION=1, STORE_NAME='records';
 const PREF={theme:'mykucing_theme_v1',lang:'mykucing_lang_v1',owner:'mykucing_owner_v1'};
 const FALLBACK_RECORDS_KEY='mykucing_records_fallback_v1';
@@ -9,7 +10,7 @@ function storageSet(key,value){try{window.localStorage.setItem(key,value);return
 function storageRemove(key){try{window.localStorage.removeItem(key);return true;}catch{return false;}}
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const on=(selector,event,handler)=>{const el=$(selector);if(el)el.addEventListener(event,handler);};
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date(),pad=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;};
 const uid=()=>`${Date.now().toString(36)}-${Math.random().toString(36).slice(2,9)}`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'RM'+Number(n||0).toFixed(2);
@@ -17,6 +18,41 @@ const i18n={
 en:{languageLabel:'Language / Bahasa',saveOwner:'Save name',spend:'Spend',explore:'Explore',exploreTitle:'A little more for their care.',exploreSub:'Food, nearby veterinary clinics and the moments worth keeping.',backExplore:'← Explore',tagline:'Every cat deserves to be cared for.',welcome:'Care for every cat, in one place.',welcomeSub:'A simple home for your cats’ everyday care.',cats:'Cats',careDue:'Care due',monthSpend:'This month',yourCats:'Your cat family',yourCatsSub:'Profiles for every member of the household.',addCat:'Add cat',upcomingCare:'Care reminders',upcomingSub:'Based on dates you have entered.',viewAll:'View all',manageCats:'Manage profiles and photos.',careTitle:'Health & care',careSub:'Vaccination, deworming, medication and vet visits.',addReminder:'Add reminder',careNote:'Reminder status is based only on dates and schedules entered by you. MyKucing does not create veterinary schedules.',expenses:'Expenses',expensesSub:'Track cat-specific or shared household spending.',addExpense:'Add expense',more:'More',moreSub:'Products, memories, AI tools and nearby vets.',foodLitter:'Food & litter',memories:'Memories',edit:'Edit',aiTools:'AI tools',nearbyVets:'Nearby vets',moreNote:'AI tools require a secure service connection. Your records remain usable without AI.',productsSub:'Keep the products used in your household.',addProduct:'Add product',foodDisclaimer:'Food and litter information is educational only. It does not replace your veterinarian’s dietary or medical advice.',memoriesSub:'Save little milestones and moments.',addMemory:'Add memory',aiSub:'Optional tools to reduce manual entry.',receiptAI:'Receipt & Shopee order scanning',receiptDesc:'Extract merchant, date and item amounts, then review before saving.',backendNeeded:'Secure AI service not connected',foodAI:'Food label explanation',foodAIDesc:'Read visible label information and explain it in everyday language.',litterAI:'Litter label explanation',litterAIDesc:'Explain material and product claims from the label.',aiHonest:'AI is not active in this starter build. A secure server-side AI gateway must be configured before these tools can process images. Never place an API key in this app.',vetsSub:'Open a live map search for clinics near your chosen location.',vetsText:'MyKucing does not invent clinic names, phone numbers or opening hours. Verify details directly with the clinic.',searchVets:'Search vet clinics',searchEmergency:'Emergency vet search',home:'Home',care:'Care',settings:'Settings',ownerName:'Your name',exportData:'Export backup',importData:'Import backup',localNotice:'Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.',addItem:'Add item',name:'Name',breed:'Breed',gender:'Gender',birthday:'Birthday (optional)',photo:'Photo (optional)',save:'Save',cancel:'Cancel',female:'Female',male:'Male',unknown:'Not specified',selectCat:'Cat',shared:'All cats / shared',type:'Type',title:'Title',dueDate:'Due date',notes:'Notes (optional)',description:'Description',category:'Category',amount:'Amount (RM)',date:'Date',merchant:'Merchant (optional)',productType:'Product type',brand:'Brand (optional)',note:'Note (optional)',delete:'Delete',done:'Done',reopen:'Reopen',overdue:'Overdue',dueToday:'Due today',upcoming:'Upcoming',emptyCats:'No cat profiles yet. Add your first cat.',emptyCare:'No care reminders yet.',emptyExpenses:'No expenses recorded yet.',emptyProducts:'No products saved yet.',emptyMemories:'No memories saved yet.',confirmDelete:'Delete this record?',saved:'Saved.',backupDone:'Backup exported.',importDone:'Backup imported.',invalidBackup:'This backup file is not valid.',catProfile:'Cat profile',careRecord:'Care reminder',expenseRecord:'Expense',productRecord:'Product',memoryRecord:'Memory',owner:'Owner name'},
 bm:{languageLabel:'Bahasa',saveOwner:'Simpan nama',spend:'Belanja',explore:'Lain-lain',exploreTitle:'Lebih banyak untuk penjagaan mereka.',exploreSub:'Makanan, klinik veterinar berhampiran dan kenangan bersama.',backExplore:'← Lain-lain',tagline:'Setiap kucing berhak dijaga dengan baik.',welcome:'Urus keperluan kucing anda di satu tempat.',welcomeSub:'Rekod harian kesihatan, perbelanjaan dan penjagaan kucing anda.',cats:'Kucing',careDue:'Perlu dijaga',monthSpend:'Bulan ini',yourCats:'Kucing kesayangan anda',yourCatsSub:'Profil untuk setiap kucing di rumah.',addCat:'Tambah kucing',upcomingCare:'Jadual penjagaan',upcomingSub:'Ikut tarikh yang anda masukkan sendiri.',viewAll:'Lihat semua',manageCats:'Urus profil dan gambar kucing.',careTitle:'Kesihatan & penjagaan',careSub:'Rekod vaksin, ubat cacing, ubat-ubatan dan lawatan ke klinik.',addReminder:'Tambah jadual',careNote:'Peringatan ini berdasarkan tarikh yang anda masukkan. MyKucing tidak menetapkan jadual rawatan atau vaksin.',expenses:'Perbelanjaan',expensesSub:'Rekod belanja untuk kucing atau kegunaan bersama.',addExpense:'Tambah belanja',more:'Lagi',moreSub:'Produk, kenangan, alat AI dan klinik veterinar.',foodLitter:'Makanan & pasir',memories:'Kenangan',edit:'Edit',aiTools:'Alat AI',nearbyVets:'Klinik veterinar',moreNote:'Alat AI perlukan sambungan perkhidmatan yang selamat. Anda masih boleh guna rekod tanpa AI.',productsSub:'Simpan senarai makanan dan pasir yang digunakan di rumah.',addProduct:'Tambah produk',foodDisclaimer:'Maklumat makanan dan pasir ini untuk rujukan sahaja. Ia bukan pengganti nasihat doktor veterinar.',memoriesSub:'Simpan gambar, detik manis dan kenangan bersama kucing anda.',addMemory:'Tambah kenangan',aiSub:'Alat pilihan untuk kurangkan kerja memasukkan maklumat secara manual.',receiptAI:'Imbas resit dan pesanan Shopee',receiptDesc:'Baca nama kedai, tarikh dan jumlah belanja. Semak dahulu sebelum simpan.',backendNeeded:'Sambungan AI belum tersedia',foodAI:'Semak label makanan',foodAIDesc:'Baca maklumat pada label dan terangkan dengan bahasa yang mudah.',litterAI:'Semak label pasir kucing',litterAIDesc:'Terangkan bahan dan maklumat produk berdasarkan label.',aiHonest:'AI belum diaktifkan dalam versi ini. Sambungan AI yang selamat perlu disediakan di bahagian pelayan sebelum imej boleh dianalisis. Jangan masukkan kunci API dalam aplikasi.',vetsSub:'Cari klinik veterinar berhampiran lokasi pilihan anda melalui peta.',vetsText:'MyKucing tidak mereka nama klinik, nombor telefon atau waktu operasi. Sila sahkan terus dengan klinik.',searchVets:'Cari klinik veterinar',searchEmergency:'Cari klinik veterinar kecemasan',home:'Utama',care:'Penjagaan',settings:'Tetapan',ownerName:'Nama anda',exportData:'Eksport sandaran',importData:'Import sandaran',localNotice:'Rekod kucing disimpan dalam pelayar pada peranti ini. Eksport sandaran dari semasa ke semasa. Rekod boleh hilang jika data pelayar dipadam.',addItem:'Tambah rekod',name:'Nama',breed:'Baka',gender:'Jantina',birthday:'Tarikh lahir (pilihan)',photo:'Gambar (pilihan)',save:'Simpan',cancel:'Batal',female:'Betina',male:'Jantan',unknown:'Tidak dinyatakan',selectCat:'Kucing',shared:'Semua kucing / dikongsi',type:'Jenis',title:'Tajuk',dueDate:'Tarikh',notes:'Catatan (pilihan)',description:'Penerangan',category:'Kategori',amount:'Jumlah (RM)',date:'Tarikh',merchant:'Nama kedai (pilihan)',productType:'Jenis produk',brand:'Jenama (pilihan)',note:'Catatan (pilihan)',delete:'Padam',done:'Selesai',reopen:'Buka semula',overdue:'Dah terlepas',dueToday:'Hari ini',upcoming:'Akan datang',emptyCats:'Belum ada profil kucing lagi. Tambah kucing pertama anda.',emptyCare:'Tiada peringatan penjagaan buat masa ini.',emptyExpenses:'Belum ada belanja direkodkan.',emptyProducts:'Belum ada produk disimpan.',emptyMemories:'Belum ada kenangan disimpan.',confirmDelete:'Padam rekod ini?',saved:'Berjaya disimpan.',backupDone:'Sandaran berjaya dieksport.',importDone:'Sandaran berjaya diimport.',invalidBackup:'Fail sandaran ini tidak sah.',catProfile:'Profil kucing',careRecord:'Jadual penjagaan',expenseRecord:'Perbelanjaan',productRecord:'Produk',memoryRecord:'Kenangan',owner:'Nama pemilik'}
 };
+
+
+Object.assign(i18n.en,{
+ welcome:'Everything about your little one, in one place.',
+ welcomeSub:'A simple overview of your cats’ everyday care.',
+ upcomingCare:'Upcoming Care',upcomingSub:'Your next care dates, based on records you entered.',
+ spendBreakdown:'This Month’s Spending',spendBreakdownSub:'A quick look at your cat-care expenses.',
+ viewSpend:'View spend',monthTotal:'Month total',dailyTipTitle:'Daily Cat Care Tip',
+ dailyTipSub:'Small habits that support everyday wellbeing.',tipOfDay:'TIP OF THE DAY',
+ tipDisclaimer:'General educational information only. Ask your veterinarian about your cat’s individual needs.',
+ todayLabel:'Today',inDays:'In {n} days',daysLate:'Overdue by {n} days',
+ noUpcoming:'No upcoming care reminders. Your cats’ schedule is up to date.',
+ tkcKeyLabel:'TKC Commercial Access Key',activateKey:'Activate key',trial:'Trial',licenseAccepted:'Format accepted',licenseNotActive:'Not activated · Key format check only; server verification is not connected.',licenseAcceptedDetails:'Key: TKC-••••-••••-{last} · Accepted {date} · Expiry not verified',
+ browserLock:'Browser lock: use your main Safari or Chrome browser. Avoid Private / Incognito mode so your records remain available.',
+ afterSales:'After-sales support: temankasihcare@gmail.com',
+ monthCatsFood:'Food',monthCatsLitter:'Litter',monthCatsVet:'Vet & Meds',monthCatsGroom:'Grooming',monthCatsOther:'Other'
+});
+Object.assign(i18n.bm,{
+ tagline:'Setiap kucing adalah anugerah dan amanah.',
+ welcome:'Semua tentang si comel di sini.',
+ welcomeSub:'Semua yang penting tentang kucing anda di sini.',
+ upcomingCare:'Jadual Penjagaan Terdekat',upcomingSub:'Tarikh penjagaan seterusnya berdasarkan rekod anda.',
+ spendBreakdown:'Ringkasan Belanja Bulan Ini',spendBreakdownSub:'Lihat ke mana perbelanjaan penjagaan kucing anda.',
+ viewSpend:'Lihat belanja',monthTotal:'Jumlah bulan ini',dailyTipTitle:'Tip Penjagaan Hari Ini',
+ dailyTipSub:'Amalan kecil untuk penjagaan harian kucing anda.',tipOfDay:'TIP HARI INI',
+ tipDisclaimer:'Maklumat umum untuk pendidikan sahaja. Dapatkan nasihat doktor veterinar mengikut keperluan kucing anda.',
+ todayLabel:'Hari ini',inDays:'Dalam {n} hari',daysLate:'Lewat {n} hari',
+ noUpcoming:'Tiada peringatan penjagaan terdekat. Jadual kucing anda terkini.',
+ tkcKeyLabel:'Kunci Akses Komersial TKC',activateKey:'Aktifkan kunci',trial:'Percubaan',licenseAccepted:'Format diterima',licenseNotActive:'Belum diaktifkan · Semakan format kunci sahaja; pengesahan pelayan belum disambungkan.',licenseAcceptedDetails:'Kunci: TKC-••••-••••-{last} · Diterima pada {date} · Tarikh luput belum disahkan',
+ exportData:'Simpan salinan data',importData:'Muat naik data',
+ localNotice:'Data kucing disimpan dalam browser telefon ini. Simpan salinan data dari semasa ke semasa supaya tidak hilang jika cache browser dipadam.',
+ browserLock:'Guna browser utama Safari atau Chrome anda. Elakkan mod Private atau Incognito supaya data tidak hilang.',
+ afterSales:'Bantuan selepas jualan: temankasihcare@gmail.com',
+ monthCatsFood:'Makanan',monthCatsLitter:'Pasir kucing',monthCatsVet:'Vet & Ubat',monthCatsGroom:'Dandanan',monthCatsOther:'Lain-lain'
+});
 
 i18n.en.edit='Edit'; i18n.en.foodLitter='Food & Litter'; i18n.en.nearbyVets='Nearby Vets'; i18n.en.memories='Memories';
 i18n.bm.edit='Edit'; i18n.bm.foodLitter='Makanan & Pasir'; i18n.bm.nearbyVets='Klinik Vet'; i18n.bm.memories='Kenangan';
@@ -30,6 +66,10 @@ function openDB(){return new Promise((resolve,reject)=>{
  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('IndexedDB could not be opened.'));
  req.onblocked=()=>reject(new Error('IndexedDB is blocked by another tab.'));
  });}
+function tx(mode='readonly'){
+ if(!db)throw new Error('IndexedDB is not open.');
+ return db.transaction(STORE_NAME,mode).objectStore(STORE_NAME);
+}
 function fallbackRead(){const raw=window.localStorage.getItem(FALLBACK_RECORDS_KEY);if(!raw)return [];const parsed=JSON.parse(raw);return Array.isArray(parsed)?parsed:[];}
 function fallbackWrite(rows){window.localStorage.setItem(FALLBACK_RECORDS_KEY,JSON.stringify(rows));}
 function all(){
@@ -59,7 +99,7 @@ function setLang(v){
  document.documentElement.lang=lang==='bm'?'ms':'en';
  $$('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(t(key))el.textContent=t(key);});
  [['langEN','langTopEN','en'],['langBM','langTopBM','bm']].forEach(([settingsId,topId,value])=>{const selected=lang===value;[settingsId,topId].forEach(id=>{const el=$('#'+id);if(el){el.classList.toggle('primary',selected);el.classList.toggle('active',selected);el.setAttribute('aria-pressed',String(selected));}});});
- updateOwnerGreeting();if(db||storageMode==='localstorage')render().catch(console.error);
+ updateOwnerGreeting();if($('#licenseStatus'))refreshLicense();if(db||storageMode==='localstorage')render().catch(console.error);
 }
 function updateOwnerGreeting(){
  const el=$('#ownerGreeting');if(!el)return;
@@ -67,7 +107,7 @@ function updateOwnerGreeting(){
  el.textContent=name?(lang==='bm'?'Hai, ':'Hello, ')+name:(lang==='bm'?'Hai':'Hello');
 }
 function validateLocalLicense(raw){const key=String(raw||'').trim().toUpperCase();return {key,valid:/^TKC-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)};}
-function refreshLicense(){let record=null;try{record=JSON.parse(storageGet('mykucing_license_v1')||'null')}catch{}const active=!!(record&&record.status==='local-format-accepted');$('#licenseStatus').textContent=active?'Format accepted':'Trial';$('#licenseDetails').textContent=active?`Key: TKC-••••-••••-${record.key.split('-')[3]} · Accepted ${record.activatedAt} · Expiry not verified`:'Not activated · Key format check only; server verification is not connected.';}
+function refreshLicense(){let record=null;try{record=JSON.parse(storageGet('mykucing_license_v1')||'null')}catch{}const active=!!(record&&record.status==='local-format-accepted');const status=$('#licenseStatus'),details=$('#licenseDetails');if(status)status.textContent=active?t('licenseAccepted'):t('trial');if(details)details.textContent=active?t('licenseAcceptedDetails').replace('{last}',String(record.key||'').split('-')[3]||'••••').replace('{date}',record.activatedAt||'—'):t('licenseNotActive');}
 async function scanExpenseImagePlaceholder(file){return {enabled:false,status:'not_configured',fileName:file?.name||null,message:'Receipt and Shopee scanning requires a secure AI service.'};}
 async function analyzeProductLabelPlaceholder(file){return {enabled:false,status:'not_configured',fileName:file?.name||null,message:'Food and litter label analysis requires a secure AI service.'};}
 window.MyKucingAIHooks={scanExpenseImagePlaceholder,analyzeProductLabelPlaceholder};
@@ -90,33 +130,62 @@ function modal(open){$('#formModal').classList.toggle('open',open);$('#formModal
 function catsFrom(rows){return rows.filter(x=>x.kind==='cat');}
 function catLabel(id,rows){return id==='all'?t('shared'):(catsFrom(rows).find(c=>c.id===id)?.name||t('shared'));}
 function dateStatus(date){return date<today()?'overdue':date===today()?'dueToday':'upcoming';}
+function localDateAtMidnight(value){const [y,m,d]=String(value||'').split('-').map(Number);return y&&m&&d?new Date(y,m-1,d):null;}
+function daysFromToday(value){const target=localDateAtMidnight(value),base=localDateAtMidnight(today());return target&&base?Math.round((target-base)/86400000):null;}
+function countdownLabel(value){const days=daysFromToday(value);if(days===null)return '';if(days<0)return t('daysLate').replace('{n}',Math.abs(days));if(days===0)return t('todayLabel');return t('inDays').replace('{n}',days);}
+const dailyTips={
+ en:[
+  'Malaysia’s warm weather can make cats lose water quietly. Keep several clean water bowls in easy-to-reach places and refresh the water daily.',
+  'Scoop litter trays every day and wash the tray regularly. A clean, familiar toilet area helps you notice changes in your cat’s habits.',
+  'Use flea and tick products only according to their label and your veterinarian’s advice. Different products have different intervals and age limits.',
+  'Make time for calm, regular play. Short sessions with a wand toy can provide movement and enrichment without overwhelming your cat.',
+  'Keep your cat carrier accessible at home and let your cat explore it calmly. This can make future clinic visits less stressful.',
+  'Watch for changes in appetite, drinking, litter habits or behaviour. Record what you notice and contact your vet if a change concerns you.'
+ ],
+ bm:[
+  'Cuaca panas di Malaysia boleh menyebabkan kucing kurang air tanpa kita sedari. Sediakan beberapa bekas air bersih di tempat mudah dicapai dan tukar air setiap hari.',
+  'Cedok najis dan gumpalan pasir setiap hari, kemudian cuci bekas pasir secara berkala. Bekas yang bersih memudahkan anda mengesan perubahan tabiat kucing.',
+  'Gunakan produk kutu dan hama mengikut arahan label serta nasihat doktor veterinar. Setiap produk mempunyai tempoh penggunaan dan had umur yang berbeza.',
+  'Luangkan masa untuk bermain secara tenang dan konsisten. Sesi pendek menggunakan mainan bertali boleh membantu kucing kekal aktif.',
+  'Letakkan carrier di tempat yang mudah dilihat di rumah dan biarkan kucing membiasakan diri dengannya. Ini boleh membantu mengurangkan tekanan ketika ke klinik.',
+  'Perhatikan perubahan selera makan, minum, tabiat menggunakan pasir atau tingkah laku. Catat perubahan dan hubungi doktor veterinar jika anda bimbang.'
+ ]
+};
 function empty(msg){return `<div class="empty">${esc(msg)}</div>`;}
 function catCard(c){return `<article class="cat-card card"><div class="cat-photo">${c.photo?`<img src="${c.photo}" alt="${esc(c.name)}">`:'<span>MK</span>'}</div><div class="cat-meta"><strong>${esc(c.name)}</strong><small>${esc([c.breed,c.gender,c.birthday].filter(Boolean).join(' · ')||t('catProfile'))}</small><div class="row-actions" style="margin-top:6px"><button class="btn tiny" data-edit="${c.id}">${t('edit')||'Edit'}</button><button class="btn tiny danger" data-delete="${c.id}">${t('delete')}</button></div></div></article>`;}
 async function render(){
- const rows=await all();
- const cats=catsFrom(rows),care=rows.filter(x=>x.kind==='care'),expenses=rows.filter(x=>x.kind==='expense'),products=rows.filter(x=>x.kind==='product'),memories=rows.filter(x=>x.kind==='memory');
+ const rows=await all(),cats=catsFrom(rows),care=rows.filter(x=>x.kind==='care'),expenses=rows.filter(x=>x.kind==='expense'),products=rows.filter(x=>x.kind==='product'),memories=rows.filter(x=>x.kind==='memory');
  const putText=(id,value)=>{const el=$('#'+id);if(el)el.textContent=value;};
  const putHTML=(id,value)=>{const el=$('#'+id);if(el)el.innerHTML=value;};
- const ym=today().slice(0,7),spent=expenses.filter(x=>(x.date||'').startsWith(ym)).reduce((s,x)=>s+Number(x.amount||0),0);
+ const month=today().slice(0,7);
+ const monthExpenses=expenses.filter(x=>String(x.date||'').startsWith(month));
+ const spent=monthExpenses.reduce((sum,x)=>sum+Number(x.amount||0),0);
  putText('statCats',cats.length);
  putText('statCare',care.filter(x=>!x.done).length);
  putText('statSpend',money(spent));
  putText('expenseTotal',money(spent));
- // Always refresh the Home cards and counters from the same complete IndexedDB/local fallback snapshot.
- putHTML('homeCats',cats.slice(0,4).map(catCard).join('')||empty(t('emptyCats')));
+ putText('homeSpendTotal',money(spent));
  putHTML('allCats',cats.map(catCard).join('')||empty(t('emptyCats')));
  const careRows=care.slice().sort((a,b)=>String(a.dueDate||'9999-12-31').localeCompare(String(b.dueDate||'9999-12-31')));
- const careHTML=careRows.map(x=>{
-  const due=x.dueDate||'';
-  const status=due?t(dateStatus(due)):t('upcoming');
-  return `<div class="list-row"><div class="list-main"><strong>${esc(x.title||x.type||t('careRecord'))}</strong><small>${esc(catLabel(x.catId,rows))} · ${esc(x.type||'')} · ${esc(due)}</small></div><span class="pill">${status}</span><div class="row-actions"><button class="btn tiny" data-done="${esc(x.id)}">${x.done?t('reopen'):t('done')}</button><button class="btn tiny danger" data-delete="${esc(x.id)}">${t('delete')}</button></div></div>`;
- }).join('');
+ const careHTML=careRows.map(x=>`<div class="list-row"><div class="list-main"><strong>${esc(x.title||x.type||t('careRecord'))}</strong><small>${esc(catLabel(x.catId,rows))} · ${esc(x.type||'')} · ${esc(x.dueDate||'')}</small></div><span class="pill">${x.dueDate?t(dateStatus(x.dueDate)):t('upcoming')}</span><div class="row-actions"><button class="btn tiny" data-done="${esc(x.id)}">${x.done?t('reopen'):t('done')}</button><button class="btn tiny danger" data-delete="${esc(x.id)}">${t('delete')}</button></div></div>`).join('');
  putHTML('careList',careHTML||empty(t('emptyCare')));
- const homeCare=careRows.filter(x=>!x.done).slice(0,3);
- putHTML('homeCare',homeCare.map(x=>{
-  const due=x.dueDate||'';
-  return `<div class="list-row"><div class="list-main"><strong>${esc(x.title||x.type||t('careRecord'))}</strong><small>${esc(catLabel(x.catId,rows))}${due?' · '+esc(due):''}</small></div>${due?`<span class="pill">${t(dateStatus(due))}</span>`:''}</div>`;
- }).join('')||empty(t('emptyCare')));
+ const upcoming=careRows.filter(x=>!x.done&&x.dueDate).slice(0,5);
+ putHTML('homeCare',upcoming.map(x=>{
+  const days=daysFromToday(x.dueDate),status=days<0?'overdue':'';
+  return `<div class="list-row home-care-row"><div class="list-main"><strong>${esc(x.title||x.type||t('careRecord'))}</strong><small>${esc(catLabel(x.catId,rows))} · ${esc(x.type||'')} · ${esc(x.dueDate)}</small></div><span class="countdown ${status}">${esc(countdownLabel(x.dueDate))}</span><button class="btn tiny" data-done="${esc(x.id)}">${t('done')}</button></div>`;
+ }).join('')||empty(t('noUpcoming')));
+ const categoryDefs=[
+  {key:'Food',label:'monthCatsFood',match:c=>c==='food'},
+  {key:'Litter',label:'monthCatsLitter',match:c=>c==='litter'},
+  {key:'Vet & Meds',label:'monthCatsVet',match:c=>['vet','medical','medication','medicine','vet & medical'].some(v=>c.includes(v))},
+  {key:'Grooming',label:'monthCatsGroom',match:c=>c.includes('groom')},
+  {key:'Other',label:'monthCatsOther',match:c=>!['food','litter'].includes(c)&&!['vet','medical','medication','medicine','vet & medical'].some(v=>c.includes(v))&&!c.includes('groom')}
+ ];
+ const breakdown=categoryDefs.map(def=>({label:t(def.label),total:monthExpenses.filter(x=>def.match(String(x.category||'').toLowerCase())).reduce((sum,x)=>sum+Number(x.amount||0),0)}));
+ putHTML('homeSpendBreakdown',breakdown.map(x=>`<div class="spend-category"><span>${esc(x.label)}</span><strong>${money(x.total)}</strong></div>`).join(''));
+ const tipList=dailyTips[lang]||dailyTips.en;
+ const now=new Date(),dayIndex=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(now.getFullYear(),0,0))/86400000);
+ putText('dailyTipText',tipList[dayIndex%tipList.length]);
  putHTML('expenseList',expenses.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).map(x=>`<div class="list-row"><div class="list-main"><strong>${esc(x.description||x.category||t('expenseRecord'))}</strong><small>${esc(x.category||'')} · ${esc(catLabel(x.catId,rows))} · ${esc(x.date||'')}${x.merchant?' · '+esc(x.merchant):''}</small></div><strong>${money(x.amount)}</strong><button class="btn tiny danger" data-delete="${esc(x.id)}">${t('delete')}</button></div>`).join('')||empty(t('emptyExpenses')));
  putHTML('productList',products.map(x=>`<div class="list-row"><div class="list-main"><strong>${esc(x.name)}</strong><small>${esc(x.type)}${x.brand?' · '+esc(x.brand):''}</small></div><button class="btn tiny danger" data-delete="${esc(x.id)}">${t('delete')}</button></div>`).join('')||empty(t('emptyProducts')));
  putHTML('memoryList',memories.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).map(x=>`<div class="list-row"><div class="list-main"><strong>${esc(x.title)}</strong><small>${esc(catLabel(x.catId,rows))} · ${esc(x.date||'')}${x.note?' · '+esc(x.note):''}</small></div><button class="btn tiny danger" data-delete="${esc(x.id)}">${t('delete')}</button></div>`).join('')||empty(t('emptyMemories')));
@@ -169,7 +238,15 @@ async function start(){
  refreshLicense();
  try{await render();}
  catch(renderError){console.error('MyKucing could not render stored records.',renderError);toast('Your records are stored, but the screen could not be refreshed. Reload the app.');}
- if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
+ if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
+  let refreshingForWorker=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+   if(refreshingForWorker)return;
+   refreshingForWorker=true;
+   window.location.reload();
+  });
+  navigator.serviceWorker.register(`./sw.js?v=${APP_VERSION}`,{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('Service worker update check failed:',err));
+ }
 }
 start().catch(err=>{console.error('MyKucing startup failed:',err);toast('MyKucing could not start. Please reload the app.');});
 })();
