@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.4.5">
-<link rel="icon" href="./assets/icon-192.png?v=2.4.5">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.4.5"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.4.5"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.4.6">
+<link rel="icon" href="./assets/icon-192.png?v=2.4.6">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.4.6"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.4.6"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -187,7 +187,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .product-list-thumb{width:42px;height:42px;flex:0 0 42px;border-radius:9px;object-fit:cover;border:1px solid var(--line)}
 
 
-/* v2.4.4: home cat count and searchable breed picker */
+/* v2.4.6: product form save, purchase units, linked expenses and cache refresh */
 .cat-count-summary{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.01em;padding:0 2px 7px;}
 .breed-picker{position:relative;width:100%;}
 .breed-picker input{width:100%;}
@@ -202,7 +202,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.4.5" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.4.6" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -305,7 +305,7 @@ html,body{max-width:100%;overflow-x:hidden}
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.4.5 · Teman Kasih Care Services (SSM AS0517732-W)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.4.6 · Teman Kasih Care Services (SSM AS0517732-W)</p>
 </div></div>
 <div class="modal" id="termsModal" aria-hidden="true"><div class="dialog terms-dialog" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
  <div class="toolbar" style="justify-content:flex-end;margin-top:0"><button class="btn" type="button" id="termsLangEN">EN</button><button class="btn" type="button" id="termsLangBM">BM</button></div>
@@ -316,6 +316,6 @@ html,body{max-width:100%;overflow-x:hidden}
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="./app.js?v=2.4.5" defer></script>
+<script src="./app.js?v=2.4.6" defer></script>
 </body></html>
 <style id="v245-stock-checkbox-layout">.field .check-field{display:flex;align-items:center;gap:10px;width:100%;text-align:left}.field .check-field input{flex:0 0 18px;margin:0}</style>
