@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.3.2">
-<link rel="icon" href="./assets/icon-192.png?v=2.3.2">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.3.2"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.3.2"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.3.3">
+<link rel="icon" href="./assets/icon-192.png?v=2.3.3">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.3.3"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.3.3"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -131,7 +131,7 @@ main{width:100%;padding:8px 16px 26px}
 .countdown.overdue{background:color-mix(in srgb,#D97736 14%,var(--surface));color:var(--terracotta)}
 
 
-/* v2.3.2 mobile layout and dashboard components */
+/* v2.3.3 mobile layout and dashboard components */
 *,*::before,*::after{box-sizing:border-box}
 html,body{max-width:100%;overflow-x:hidden}
 .welcome,.welcome h1,.welcome p{max-width:100%;overflow-wrap:anywhere}
@@ -151,7 +151,10 @@ html,body{max-width:100%;overflow-x:hidden}
 .spend-breakdown.open{display:grid}
 .spend-toggle{margin-top:10px;width:100%;justify-content:center}
 .daily-tip-heading{display:flex;align-items:center;gap:8px}
-.daily-tip-heading svg{width:48px;height:28px;stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
+.daily-tip-heading svg{width:28px;height:28px;stroke:currentColor;stroke-width:1.75;fill:none;flex:none}
+.stock-actions{display:flex;gap:6px;align-items:center}.stock-toggle{white-space:nowrap}
+.quantity-unit{display:flex;align-items:center;gap:9px}.quantity-unit input{flex:1;min-width:0}.quantity-unit span{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}.check-field{display:flex;align-items:center;gap:9px;font-size:13px}.check-field input{width:18px;height:18px;accent-color:var(--primary)}
+.stock-section-head{align-items:center}
 .tip-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;gap:10px;scrollbar-width:none}
 .tip-slider::-webkit-scrollbar{display:none}
 .tip-slide{flex:0 0 100%;scroll-snap-align:start;min-width:0;padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--surface2)}
@@ -167,7 +170,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.3.3" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -187,8 +190,6 @@ html,body{max-width:100%;overflow-x:hidden}
   <section id="panel-home" class="panel active">
   <section class="welcome"><h1 data-i18n="welcome">Everything about your little one, in one place.</h1><p data-i18n="welcomeSub">A simple overview of your cats’ everyday care.</p></section>
   <div class="home-summary"><span data-i18n="totalCats">Total cats :</span><strong id="statCats">0</strong></div>
-  <div class="section-head"><div><h2 data-i18n="stockTitle">Food &amp; Litter Stock</h2><p data-i18n="stockSub">Stock details and estimated finish dates.</p></div><button class="btn" data-tab-target="products" data-i18n="viewAll">View all</button></div>
-  <div class="card stock-card" id="homeStock"></div>
   <div class="section-head"><div><h2 data-i18n="upcomingCare">Upcoming Health &amp; Care</h2><p data-i18n="upcomingSub">Your next care dates, based on records you entered.</p></div><button class="btn" data-tab-target="care" data-i18n="viewAll">View all</button></div>
   <div id="homeCare" class="list"></div>
   <div class="section-head"><div><h2 data-i18n="spendBreakdown">This Month’s Spending</h2><p data-i18n="spendBreakdownSub">A quick look at your cat-care expenses.</p></div></div>
@@ -198,7 +199,9 @@ html,body{max-width:100%;overflow-x:hidden}
    <button type="button" class="btn spend-toggle" id="spendToggle" aria-expanded="false" data-i18n="showBreakdown">Lihat pecahan ▾</button>
    <div id="homeSpendBreakdown" class="spend-breakdown"></div>
   </div>
-  <div class="section-head"><div class="daily-tip-heading"><div><h2 data-i18n="dailyTipTitle">Daily Cat Care Tip</h2></div><svg viewBox="0 0 64 36" aria-hidden="true"><path d="M10 24c-2-5 0-12 5-15l4 5c4-2 9-2 13 0l4-5c5 3 7 10 5 15-2 6-8 9-15 9S12 30 10 24Z"/><path d="M17 19h.5M31 19h.5M22 24c2 2 5 2 7 0M39 29c5 1 9-1 11-5 2-4 1-8-2-10M49 14l5-3M49 14l-1-5M6 28c-3 0-4 2-4 4m3-5c-1-3 1-5 4-5"/></svg></div></div>
+  <div class="section-head stock-section-head"><div><h2 data-i18n="stockTitle">Food &amp; Litter Stock</h2><p data-i18n="stockSub">Stock details and estimated finish dates.</p></div><div class="stock-actions"><button class="btn" data-tab-target="products" data-i18n="viewAll">View all</button><button type="button" class="btn stock-toggle" id="stockToggle" aria-expanded="false" data-i18n="showStock">Lihat stok ▾</button></div></div>
+  <div id="homeStockWrap" hidden><div class="card stock-card" id="homeStock"></div></div>
+  <div class="section-head"><div class="daily-tip-heading"><div><h2 data-i18n="dailyTipTitle">Daily Cat Care Tip</h2></div><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14 5.5 5.5 12 10a12 12 0 0 1 8 0l6.5-4.5L27 14a11 11 0 1 1-22 0Z"/><path d="M12 16h.1M20 16h.1M15 20l1 1 1-1M5 19 1.8 18M5.5 22 2.5 23M27 19l3.2-1M26.5 22l3 1"/></svg></div></div>
   <article class="card daily-tip-card"><span class="tip-kicker" data-i18n="tipOfDay">TIP OF THE DAY</span>
    <div class="tip-slider" id="tipSlider">
     <section class="tip-slide"><strong data-i18n="tipHydration">Hydration</strong><p data-i18n="tipHydrationText"></p></section>
@@ -273,9 +276,9 @@ html,body{max-width:100%;overflow-x:hidden}
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.3.2 · Teman Kasih Care Services (SSM AS0517732-W)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.3.3 · Teman Kasih Care Services (SSM AS0517732-W)</p>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="./app.js?v=2.3.2" defer></script>
+<script src="./app.js?v=2.3.3" defer></script>
 </body></html>
