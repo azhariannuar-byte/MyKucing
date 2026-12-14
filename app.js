@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const APP_VERSION = '2.7.13';
+const APP_VERSION = '2.7.14';
 const TERMS_KEY='mykucing_terms_accepted_v1';
 let termsLanguage='bm';
 const DB_NAME='mykucing_local_v2', DB_VERSION=1, STORE_NAME='records';
@@ -125,7 +125,9 @@ function setLang(v){
  lang=v==='bm'?'bm':'en';storageSet(PREF.lang,lang);
  document.documentElement.lang=lang==='bm'?'ms':'en';
  const careAllButton=$('#careShowAll'),spendAllButton=$('#spendShowAll');if(careAllButton)careAllButton.textContent=lang==='bm'?'Semua':'All';if(spendAllButton)spendAllButton.textContent=lang==='bm'?'Semua':'All';const footerTagline=$('#footerTagline');if(footerTagline)footerTagline.textContent=lang==='bm'?'Setiap kucing adalah anugerah dan amanah.':'Every cat deserves to be cared for.';
- const vetIntro=$('#vetIntro'),vetAttribution=$('.vet-attribution'),vetRefresh=$('#refreshVetLocation'),vetAreaLabel=$('#vetAreaLabel'),vetAreaInput=$('#vetAreaSearch'),vetUseArea=$('#vetUseArea'),vetUseGps=$('#vetUseGps');
+ const vetTitle=$('#vetTitle'),vetIntro=$('#vetIntro'),vetAttribution=$('.vet-attribution'),vetRefresh=$('#refreshVetLocation'),vetAreaLabel=$('#vetAreaLabel'),vetAreaInput=$('#vetAreaSearch'),vetUseArea=$('#vetUseArea'),vetUseGps=$('#vetUseGps');
+ if(vetTitle)vetTitle.textContent=lang==='bm'?'Klinik Vet':'Nearby Vets';
+ $$('[data-explore-back]').forEach(el=>el.textContent=lang==='bm'?'← Kembali':'← Back');
  if(vetIntro)vetIntro.textContent=lang==='bm'?'Cari klinik veterinar berhampiran lokasi semasa anda, lengkap dengan jarak, panggilan terus, Google Maps dan Waze.':'Find veterinary clinics near your current location, with distance, direct calls, Google Maps and Waze.';
  if(vetAttribution)vetAttribution.textContent=lang==='bm'?'Nama kawasan berdasarkan OpenStreetMap · Photon.':'Place names provided using OpenStreetMap · Photon.';
  if(vetRefresh)vetRefresh.textContent=vetText('refresh');
