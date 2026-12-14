@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.7.17">
-<link rel="icon" href="./assets/icon-192.png?v=2.7.17">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.17"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.17"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.7.20">
+<link rel="icon" href="./assets/icon-192.png?v=2.7.20">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.20"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.20"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -293,7 +293,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.17" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.20" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -414,7 +414,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
  <div class="dialog-head"><h2 id="modalTitle">Add item</h2><button class="close" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <form id="itemForm"></form>
 </div></div>
-<div class="product-ai-modal" id="productAiModal" aria-hidden="true"><section class="product-ai-sheet" role="dialog" aria-modal="true" aria-labelledby="productAiModalTitle"><header class="product-ai-head"><div><small>MYKUCING · AI LABEL REVIEW</small><h2 id="productAiModalTitle">AI Product Check</h2></div><button type="button" class="close" data-product-ai-close aria-label="Close">×</button></header><div class="product-ai-identity"><div id="productAiPhoto" class="product-ai-photo"></div><div><strong id="productAiName">Product</strong><small id="productAiType">Type</small></div></div><div id="productAiPhotoPrompt" class="product-ai-photo-prompt"><p id="productAiPhotoPromptText">Belum ada gambar label untuk produk ini.</p><button type="button" class="btn" data-product-ai-photo-pick id="productAiPhotoPick">Ambil Gambar Label</button><input type="file" id="productAiPhotoInput" accept="image/*" capture="environment" hidden></div><div class="product-ai-evaluation"><strong>DVS Malaysia · AAFCO · FEDIAF</strong><p id="productAiStatus">Akan diaktifkan selepas sambungan AI</p><div class="product-ai-safety-note"><span id="productAiEvaluationCopy">Label and ingredient observations will be shown here after the secure AI service is connected.</span></div></div><button type="button" class="btn primary" data-product-ai-close>Tutup</button></section></div>
+<div class="product-ai-modal" id="productAiModal" aria-hidden="true"><section class="product-ai-sheet" role="dialog" aria-modal="true" aria-labelledby="productAiModalTitle"><header class="product-ai-head"><div><small>MYKUCING · AI LABEL REVIEW</small><h2 id="productAiModalTitle">AI Product Check</h2></div><button type="button" class="close" data-product-ai-close aria-label="Close">×</button></header><div class="product-ai-identity"><div id="productAiPhoto" class="product-ai-photo"></div><div><strong id="productAiName">Product</strong><small id="productAiType">Type</small></div></div><div id="productAiPhotoPrompt" class="product-ai-photo-prompt"><p id="productAiPhotoPromptText">Belum ada gambar label untuk produk ini.</p><button type="button" class="btn" data-product-ai-photo-pick id="productAiPhotoPick">Ambil Gambar Label</button><input type="file" id="productAiPhotoInput" accept="image/*" capture="environment" hidden></div><div class="product-ai-evaluation"><strong>DVS Malaysia · AAFCO · FEDIAF</strong><p id="productAiStatus">Akan diaktifkan selepas sambungan AI</p><div class="product-ai-safety-note"><span id="productAiEvaluationCopy">Upload a clear label photo to analyse the visible information.</span></div><pre id="productAiResult" class="notice" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:38vh;overflow:auto"></pre></div><button type="button" class="btn primary" data-product-ai-close>Tutup</button></section></div>
 <div class="modal" id="settingsModal" aria-hidden="true"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
  <div class="dialog-head"><h2 id="settingsTitle" data-i18n="settings">Settings</h2><button class="close" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="field"><label data-i18n="ownerName">Your name</label><input id="ownerInput" maxlength="18" autocomplete="name"><button class="btn primary" id="saveOwnerBtn" type="button" style="margin-top:8px" data-i18n="saveOwner">Save name</button></div>
@@ -433,7 +433,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="toolbar" style="margin-top:8px"><button class="btn" id="downloadAllCatsVetSummary" type="button">Muat Turun Ringkasan Vet / Download Vet Summary</button></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.17 · Teman Kasih Care Services (<span style="white-space: nowrap;">SSM AS0517732-W</span>)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.20 · Teman Kasih Care Services (<span style="white-space: nowrap;">SSM AS0517732-W</span>)</p>
 </div></div>
 <div class="modal" id="termsModal" aria-hidden="true"><div class="dialog terms-dialog" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
  <div class="toolbar" style="justify-content:flex-end;margin-top:0"><button class="btn" type="button" id="termsLangEN">EN</button><button class="btn" type="button" id="termsLangBM">BM</button></div>
@@ -471,7 +471,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
 .inline-picker-options button{text-align:left;justify-content:flex-start}
 .inline-picker-search{width:100%;margin:0 0 8px}
 </style>
-\n<script src="./app.js?v=2.7.17" defer></script>
+\n<script src="./app.js?v=2.7.20" defer></script>
 
 <style id="v252-passport-memory-overflow">
 /* v2.6.1 passport contrast, AI memory card and narrow-screen overflow */
