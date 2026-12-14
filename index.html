@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.6.4">
-<link rel="icon" href="./assets/icon-192.png?v=2.6.4">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.6.4"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.6.4"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.7.0">
+<link rel="icon" href="./assets/icon-192.png?v=2.7.0">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.0"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -242,7 +242,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.6.4" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.0" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -290,15 +290,15 @@ html,body{max-width:100%;overflow-x:hidden}
   <div id="allCats" class="cat-grid"></div>
  </section>
  <section id="panel-care" class="panel">
-  <div class="section-head"><div><h2 data-i18n="careTitle">Health & care</h2><p data-i18n="careSub">Vaccination, deworming, medication and vet visits.</p></div><button class="btn primary" data-action="add-care" data-i18n="addReminder"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M12 5v14M5 12h14"/></svg>Add reminder</button></div>
+  <div class="section-head"><div><h2 data-i18n="careTitle">Health & care</h2><p data-i18n="careSub">Vaccination, deworming, medication and vet visits.</p></div><button class="btn primary" data-action="add-care" data-i18n="addReminder"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M12 5v14M5 12h14"/></svg>Add reminder</button><button type="button" class="btn" data-action="add-symptom">+ Rekod Simptom</button></div>
   <div class="care-month-filter care-period-filter"><div class="care-period-control"><button type="button" class="btn" data-care-year-step="-1" aria-label="Previous year">‹</button><strong id="careYearLabel">2026</strong><button type="button" class="btn" data-care-year-step="1" aria-label="Next year">›</button></div><div class="care-period-control"><button type="button" class="btn" data-care-month-step="-1" aria-label="Previous month">‹</button><strong id="careMonthLabel">Disember</strong><button type="button" class="btn" data-care-month-step="1" aria-label="Next month">›</button></div><button type="button" class="btn care-all-toggle" id="careShowAll">Semua</button></div>
   <div id="careList" class="list"></div>
   <p class="notice" data-i18n="careNote">Reminder status is based only on dates and schedules entered by you. MyKucing does not create veterinary schedules.</p>
  </section>
  <section id="panel-expenses" class="panel">
   <div class="section-head"><div><h2 data-i18n="expenses">Expenses</h2><p data-i18n="expensesSub">Track cat-specific or shared household spending.</p></div><button class="btn primary" data-action="add-expense" data-i18n="addExpense"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M12 5v14M5 12h14"/></svg>Add expense</button></div>
-  <div class="stat" style="margin-bottom:12px"><span data-i18n="monthSpend">This month</span><strong id="expenseTotal">RM0.00</strong></div>
-  <div class="card ai-dropzone" style="padding:18px;margin:0 0 14px;border:1px dashed var(--green);background:var(--surface2);text-align:center"><strong>Scan Receipt or Shopee Screenshot</strong><p style="color:var(--muted);margin:5px 0 10px;font-size:13px">Coming Soon · AI-assisted expense extraction</p><button type="button" class="btn" id="scanExpenseBtn">Coming Soon</button></div>
+  <div class="care-month-filter care-period-filter" id="spendPeriodFilter"><div class="care-period-control"><button type="button" class="btn" data-spend-year-step="-1">‹</button><strong id="spendYearLabel">2026</strong><button type="button" class="btn" data-spend-year-step="1">›</button></div><div class="care-period-control"><button type="button" class="btn" data-spend-month-step="-1">‹</button><strong id="spendMonthLabel">Disember</strong><button type="button" class="btn" data-spend-month-step="1">›</button></div><button type="button" class="btn care-all-toggle" id="spendShowAll">Semua</button></div><div class="stat" style="margin-bottom:12px"><span data-i18n="monthSpend">Bulan ini</span><strong id="expenseTotal">RM0.00</strong></div>
+  
   <div id="expenseList" class="list"></div>
  </section>
  <section id="panel-explore" class="panel">
@@ -311,13 +311,13 @@ html,body{max-width:100%;overflow-x:hidden}
   </div>
  </section>
  <section id="panel-products" class="explore-content">
-  <button class="back-link" data-explore-back data-i18n="backExplore">← Explore</button>
+  <button class="back-link" data-explore-back data-i18n="backExplore">← Back</button>
   <div class="section-head"><div><h2 data-i18n="foodLitter">Food & litter</h2><p data-i18n="productsSub">Keep the products used in your household.</p></div><button class="btn primary" data-action="add-product" data-i18n="addProduct"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M12 5v14M5 12h14"/></svg>Add product</button></div>
   <div id="productList" class="list"></div>
   <p class="notice" data-i18n="foodDisclaimer">Food and litter information is educational only. It does not replace your veterinarian’s dietary or medical advice.</p>
  </section>
  <section id="panel-memories" class="explore-content">
-  <button class="back-link" data-explore-back data-i18n="backExplore">← Explore</button>
+  <button class="back-link" data-explore-back data-i18n="backExplore">← Back</button>
   <div class="section-head"><div><h2 data-i18n="memories">Memories</h2><p data-i18n="memoriesSub">Save little milestones and moments.</p></div><button class="btn primary" data-action="add-memory" data-i18n="addMemory"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M12 5v14M5 12h14"/></svg>Add memory</button></div>
   <article class="memory-ai-review" aria-label="MyKucing AI photo review">
    <div class="memory-ai-kicker" id="memoryAiKicker">MyKucing kata:</div>
@@ -328,17 +328,19 @@ html,body{max-width:100%;overflow-x:hidden}
   <div id="memoryList" class="memory-list"></div>
  </section>
  <section id="panel-care-products" class="explore-content">
-  <button class="back-link" data-explore-back data-i18n="backExplore">← Explore</button>
+  <button class="back-link" data-explore-back data-i18n="backExplore">← Back</button>
   <div class="section-head"><div><h2 data-care-products-title>Flea, Dewormer &amp; Shampoo</h2><p data-care-products-sub>Check product labels and cat-safety insights.</p></div><button class="btn primary" data-action="add-careProduct" data-i18n-care-product-add>+ Add care product</button></div>
-  <article class="card care-ai-insight"><strong data-care-ai-title>AI Product &amp; Label Insight</strong><p data-care-ai-copy>Take a photo of the box or bottle to review visible active ingredients, cat-specific safety warnings (including dog-only ingredients such as permethrin), and any minimum kitten age or weight stated on the label. Always verify the full label and ask your veterinarian before use.</p><button type="button" class="btn" id="analyzeCareProductBtn" data-care-ai-button>Semak Label dengan AI (Akan Datang)</button><input type="file" id="careProductLabelInput" accept="image/*" capture="environment" hidden></article>
+  
   <div class="section-head"><div><h3 data-care-products-saved>Saved care products</h3></div></div>
   <div id="careProductList" class="list"></div>
   <p class="notice" data-care-product-disclaimer>General product-recording and label-reading information only. This is not veterinary advice, a diagnosis or a treatment recommendation. Confirm product suitability and dosing with your veterinarian.</p>
  </section>
  <section id="panel-vets" class="explore-content">
-  <button class="back-link" data-explore-back data-i18n="backExplore">← Explore</button>
-  <div class="section-head"><div><h2 data-i18n="nearbyVets">Nearby vets</h2><p data-i18n="vetsSub">Open a live map search for clinics near your chosen location.</p></div></div>
-  <div class="card" style="padding:15px"><p data-i18n="vetsText">MyKucing does not invent clinic names, phone numbers or opening hours. Verify details directly with the clinic.</p><div class="toolbar"><a class="btn primary" href="https://www.google.com/maps/search/veterinary+clinic+near+me/" target="_blank" rel="noopener" data-i18n="searchVets">Search vet clinics</a><a class="btn" href="https://www.google.com/maps/search/24+hour+emergency+veterinary+clinic+near+me/" target="_blank" rel="noopener" data-i18n="searchEmergency">Emergency vet search</a></div></div>
+  <button class="back-link" data-explore-back>← Kembali</button>
+  <div class="section-head"><div><h2>Klinik Vet</h2><p id="vetIntro">Cari klinik veterinar berhampiran lokasi semasa anda, lengkap dengan jarak, panggilan terus, Google Maps dan Waze.</p></div></div>
+  <div class="card" style="padding:14px;margin-bottom:12px"><button class="btn primary" type="button" id="refreshVetLocation">Kemas kini lokasi</button><p id="vetDetectedArea" class="notice">Lokasi belum dikesan.</p><label class="field"><span>Atau cari kawasan / poskod</span><input id="vetAreaSearch" type="search" placeholder="Contoh: Shah Alam atau 40150"></label><div class="toolbar"><button type="button" class="btn" id="vetUseArea">Cari kawasan</button><button type="button" class="btn" id="vetUseGps">Guna GPS</button></div></div>
+  <div class="toolbar" style="margin-bottom:12px"><button type="button" class="btn primary" data-vet-filter="all">Semua Klinik</button><button type="button" class="btn" data-vet-filter="emergency">Kecemasan 24 Jam</button></div>
+  <div id="vetSearchLinks" class="toolbar"></div><div id="vetClinicResults" class="list"></div>
  </section>
  <div class="footer">MyKucing · Teman Kasih Care Services (SSM AS0517732-W)<br><span id="footerTagline">Every cat deserves to be cared for.</span> · Built in Malaysia.</div>
 </main>
@@ -366,7 +368,7 @@ html,body{max-width:100%;overflow-x:hidden}
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.6.4 · Teman Kasih Care Services (SSM AS0517732-W)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.0 · Teman Kasih Care Services (SSM AS0517732-W)</p>
 </div></div>
 <div class="modal" id="termsModal" aria-hidden="true"><div class="dialog terms-dialog" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
  <div class="toolbar" style="justify-content:flex-end;margin-top:0"><button class="btn" type="button" id="termsLangEN">EN</button><button class="btn" type="button" id="termsLangBM">BM</button></div>
@@ -375,12 +377,12 @@ html,body{max-width:100%;overflow-x:hidden}
  <label class="terms-consent"><input type="checkbox" id="termsConsent"><span id="termsConsentText">Saya faham dan bersetuju dengan Terma Penggunaan & Penafian ini.</span></label>
  <button class="btn primary" id="acceptTermsBtn" type="button" disabled style="width:100%">Mula Guna MyKucing</button>
 </div></div>
-<div class="passport-modal" id="passportModal" aria-hidden="true"><div class="passport-screen" role="dialog" aria-modal="true" aria-label="Cat Passport"><div class="passport-topbar"><button type="button" class="btn" data-passport-close>← <span id="passportCloseText">Tutup</span></button><div class="passport-top-actions"><button type="button" class="btn passport-delete-pill" id="passportDeleteTop" data-passport-delete>Padam</button><button type="button" class="btn primary" id="passportEditTop" data-passport-edit>Edit</button></div></div><div class="passport-hero"><div class="passport-kicker">PASPORT KUCING · MYKUCING</div><div id="passportPhoto" class="passport-photo"><span>MK</span></div><h1 id="passportName">Cat Name</h1><p id="passportBreed">Breed</p><span class="passport-age" id="passportAge">Age</span></div><div class="passport-body"><div class="passport-details-grid"><div class="passport-detail"><small id="passportLabelGender">Jantina</small><strong id="passportGender">—</strong></div><div class="passport-detail"><small id="passportLabelBirthday">Tarikh Lahir</small><strong id="passportBirthday">—</strong></div><div class="passport-detail"><small id="passportLabelNeutered">Status Mandul</small><strong id="passportNeutered">—</strong></div><div class="passport-detail"><small id="passportLabelWeight">Berat Semasa</small><strong id="passportWeight">—</strong></div></div><section class="passport-section"><h3 id="passportHeadingConditions">Keadaan Kesihatan</h3><div class="passport-info-card" id="passportConditions">None recorded</div></section><section class="passport-section"><h3 id="passportHeadingAllergies">Alahan Makanan / Ubat</h3><div class="passport-info-card passport-allergy" id="passportAllergyCard"><span id="passportAllergies">No allergies recorded</span></div></section><section class="passport-section" id="passportNotesSection" hidden><h3 id="passportHeadingNotes">Catatan Tambahan</h3><div class="passport-info-card" id="passportNotes"></div></section><section class="passport-section"><h3 id="passportHeadingCertificate">Sijil Baka / Rekod Rasmi</h3><div class="passport-info-card" id="passportCertificate"><p class="notice">No certificate uploaded.</p></div></section><div class="passport-bottom-actions"><button type="button" class="btn" data-passport-memories><span id="passportBottomMemories">Kenangan Kucing Ini</span></button><button type="button" class="btn primary" data-passport-edit><span id="passportBottomEdit">Kemaskini Profil</span></button></div><p class="passport-footer">MYKUCING · TEMAN KASIH CARE SERVICES</p></div></div></div>
+<div class="passport-modal" id="passportModal" aria-hidden="true"><div class="passport-screen" role="dialog" aria-modal="true" aria-label="Cat Passport"><div class="passport-topbar"><button type="button" class="btn" data-passport-close>← <span id="passportCloseText">Tutup</span></button><div class="passport-top-actions"><button type="button" class="btn passport-delete-pill" id="passportDeleteTop" data-passport-delete>Padam</button><button type="button" class="btn primary" id="passportEditTop" data-passport-edit>Edit</button></div></div><div class="passport-hero"><div class="passport-kicker">PASPORT KUCING · MYKUCING</div><div id="passportPhoto" class="passport-photo"><span>MK</span></div><h1 id="passportName">Cat Name</h1><p id="passportBreed">Breed</p><span class="passport-age" id="passportAge">Age</span></div><div class="passport-body"><div class="passport-details-grid"><div class="passport-detail"><small id="passportLabelGender">Jantina</small><strong id="passportGender">—</strong></div><div class="passport-detail"><small id="passportLabelBirthday">Tarikh Lahir</small><strong id="passportBirthday">—</strong></div><div class="passport-detail"><small id="passportLabelNeutered">Status Mandul</small><strong id="passportNeutered">—</strong></div><div class="passport-detail"><small id="passportLabelWeight">Berat Semasa</small><strong id="passportWeight">—</strong></div></div><section class="passport-section"><h3 id="passportHeadingConditions">Keadaan Kesihatan</h3><div class="passport-info-card" id="passportConditions">None recorded</div></section><section class="passport-section"><h3 id="passportHeadingAllergies">Alahan Makanan / Ubat</h3><div class="passport-info-card passport-allergy" id="passportAllergyCard"><span id="passportAllergies">No allergies recorded</span></div></section><section class="passport-section"><h3>Rekod Simptom &amp; Sakit</h3><div class="passport-info-card" id="passportSymptoms">Tiada rekod simptom.</div></section><section class="passport-section" id="passportNotesSection" hidden><h3 id="passportHeadingNotes">Catatan Tambahan</h3><div class="passport-info-card" id="passportNotes"></div></section><section class="passport-section"><h3 id="passportHeadingCertificate">Sijil Baka / Rekod Rasmi</h3><div class="passport-info-card" id="passportCertificate"><p class="notice">No certificate uploaded.</p></div></section><div class="passport-bottom-actions"><button type="button" class="btn" id="downloadVetSummary">Muat Turun Ringkasan Vet</button><button type="button" class="btn" data-passport-memories><span id="passportBottomMemories">Kenangan Kucing Ini</span></button><button type="button" class="btn primary" data-passport-edit><span id="passportBottomEdit">Kemaskini Profil</span></button></div><p class="passport-footer">MYKUCING · TEMAN KASIH CARE SERVICES</p></div></div></div>
 <div class="care-picker-modal" id="carePickerModal" aria-hidden="true"><div class="care-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="carePickerTitle"><div class="care-picker-head"><h3 id="carePickerTitle">Choose</h3><button type="button" class="close" data-picker-close aria-label="Close">×</button></div><div id="carePickerOptions" class="care-picker-options"></div></div></div>
 <div class="care-photo-viewer" id="carePhotoViewer" aria-hidden="true"><button type="button" class="close" data-care-photo-close aria-label="Close">×</button><img id="carePhotoViewerImage" alt="Care record photo"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="./app.js?v=2.6.4" defer></script>
+<script src="./app.js?v=2.7.0" defer></script>
 
 <style id="v252-passport-memory-overflow">
 /* v2.6.1 passport contrast, AI memory card and narrow-screen overflow */
@@ -405,10 +407,12 @@ html,body{margin-right:0}
 
 
 <style id="v262-care-upgrades">
-.care-month-filter{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 14px;padding:10px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.care-month-filter strong{min-width:132px;text-align:center;font-size:13px}.care-all-toggle{font-size:11px;padding:7px 12px}.care-all-toggle.active{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+.care-month-filter{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px;padding:4px 8px;min-height:34px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.care-month-filter strong{min-width:0;white-space:nowrap;text-align:center;font-size:12.5px}.care-month-filter .btn{padding:4px 8px;min-height:28px;font-size:12.5px}.care-all-toggle{font-size:12.5px;padding:4px 8px;min-height:28px}.care-all-toggle.active{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
 .picker-trigger{width:100%;min-height:44px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface);color:var(--text);font:inherit}.care-picker-modal{display:none;position:fixed;inset:0;z-index:1500;background:rgba(20,28,22,.42);align-items:flex-end;justify-content:center}.care-picker-modal.open{display:flex}.care-picker-sheet{width:100%;max-width:560px;max-height:78dvh;overflow:auto;background:var(--surface);border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.18)}.care-picker-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-16px;background:var(--surface);padding:4px 0 12px;z-index:1}.care-picker-head h3{margin:0;font-size:16px}.care-picker-head .close,.care-photo-viewer .close{border:0;background:var(--surface2);border-radius:50%;width:36px;height:36px;font-size:24px;line-height:1;color:var(--text)}.care-picker-options{display:grid;gap:7px}.care-picker-option{border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;background:var(--surface2);color:var(--text);font:inherit}.care-picker-option:active{background:var(--soft)}.care-photo-viewer{display:none;position:fixed;inset:0;z-index:1600;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:20px}.care-photo-viewer.open{display:flex}.care-photo-viewer img{max-width:100%;max-height:85dvh;object-fit:contain}.care-photo-viewer .close{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top))}.care-ai-insight{padding:16px;margin:0 0 18px;background:var(--surface2)}.care-ai-insight strong{font-size:15px}.care-ai-insight p{font-size:12px;line-height:1.55;color:var(--muted)}.care-evidence-field .memory-photo-preview{max-width:180px;margin-top:9px}.care-evidence-field .memory-photo-preview img{width:100%;max-height:180px;object-fit:contain}.care-category .list-row{gap:7px}.care-category .list-row .row-actions{display:flex;gap:5px;flex-wrap:wrap}
 @media(max-width:390px){.care-month-filter{gap:5px;padding:8px}.care-month-filter strong{min-width:105px;font-size:12px}.care-month-filter .btn{padding:7px 9px}.care-category .list-row{flex-wrap:wrap}}
+.vet-action{font-size:12px;padding:7px 10px}.vet-card-actions{display:flex;gap:6px;flex-wrap:wrap}.symptom-active{color:#B4533C;background:#FFF0EB;border:1px solid #F3C5B7;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:800}
 </style>
+<style id="v270-final-polish">.care-period-filter{padding:4px 8px!important;min-height:34px!important;gap:5px!important}.care-period-filter .care-period-control .btn,.care-period-filter>.btn{padding:4px 8px!important;min-height:27px!important;font-size:12.5px!important}.care-period-filter .care-period-control strong{font-size:12.5px!important;min-width:0!important;white-space:nowrap}.care-period-filter .care-period-control{gap:3px!important}.care-period-filter .care-all-toggle{padding:4px 8px!important;min-height:27px!important;font-size:12.5px!important}.symptom-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.symptom-chips .check-field{border:1px solid var(--line);border-radius:12px;padding:9px;font-size:12px}.vet-action{display:inline-flex;align-items:center;justify-content:center}.care-ai-insight{display:none!important}.brand-suggestion-wrap:has(.brand-suggestion-chips:empty){display:none!important}.brand-suggestion-chips{display:flex;gap:6px;flex-wrap:wrap}</style>
 </body>
 <style id="v260-care-categories-and-cats">
 /* v2.6.1 categorized care workflow and cat list refinements */
@@ -487,7 +491,7 @@ header,.app-header,.header-actions,.header-controls{max-width:100%;min-width:0;b
 </style>
 
 <style id="v263-cat-notes-product-care-refinements">
-/* v2.6.4 refinements */
+/* v2.7.0 refinements */
 .cat-memory-thumbs.is-empty{display:block;min-height:0;margin:4px 0 0;padding:0;border:0;background:transparent}.cat-memory-empty{display:block;color:var(--muted);font-size:12px;font-style:italic;line-height:1.4;padding:0;margin:0}.passport-notes-card{white-space:pre-wrap}
 .brand-suggestion-wrap{margin-top:9px}.brand-suggestion-wrap>small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.brand-suggestion-chips{display:flex;gap:6px;flex-wrap:wrap}.brand-suggestion-chips .btn{font-size:10px;padding:6px 9px;min-height:30px}
 .purchase-date-pill{flex:0 0 auto;font-size:10px;white-space:nowrap;background:var(--soft);color:var(--primary);padding:6px 9px}.product-record-row{flex-wrap:wrap;align-items:center}.product-record-row .list-main{flex:1 1 100%;min-width:0}.product-record-row .ai-product-coming{flex:1 1 100%;white-space:normal;font-size:10px}.product-record-row .btn{flex:0 0 auto}
