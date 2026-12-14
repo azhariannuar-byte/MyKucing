@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const APP_VERSION = '2.7.10';
+const APP_VERSION = '2.7.11';
 const TERMS_KEY='mykucing_terms_accepted_v1';
 let termsLanguage='bm';
 const DB_NAME='mykucing_local_v2', DB_VERSION=1, STORE_NAME='records';
@@ -225,7 +225,7 @@ async function renderUnsafe(){
  const catStrip=$('#catFamilyStrip');if(catStrip){catStrip.innerHTML=`<div class="cat-count-summary">${esc(t('totalCatsLabel'))} : ${cats.length}</div><div class="cat-avatar-scroll">${cats.map(c=>`<div class="cat-avatar-item" title="${esc(c.name)}"><span class="cat-avatar">${c.photo?`<img src="${esc(c.photo)}" alt="">`:`${esc(String(c.name||'?').trim().charAt(0).toUpperCase())}`}</span><small>${esc(c.name)}</small></div>`).join('')||`<span class="cat-strip-empty">${esc(t('emptyCats'))}</span>`}</div>`;}
  putText('expenseTotal',money(monthExpenses.reduce((sum,x)=>sum+Number(x.amount||0),0)));putText('spendYearLabel',String(monthYear));putText('spendMonthLabel',monthDate.toLocaleDateString(lang==='bm'?'ms-MY':'en-MY',{month:'long'}));
  putText('homeSpendTotal',money(spent));
- putText('spendMonthLabel',monthDate.toLocaleDateString(lang==='bm'?'ms-MY':'en-MY',{month:'long',year:'numeric'}));
+ putText('homeSpendMonthLabel',monthDate.toLocaleDateString(lang==='bm'?'ms-MY':'en-MY',{month:'long',year:'numeric'}));
  putHTML('allCats',cats.map(catCard).join('')||empty(t('emptyCats')));
  const stockKinds=[
   {key:'Dry food',label:'dryFood',defaultRate:.065,defaultUnit:'kg'},

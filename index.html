@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.7.10">
-<link rel="icon" href="./assets/icon-192.png?v=2.7.10">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.10"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.10"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.7.11">
+<link rel="icon" href="./assets/icon-192.png?v=2.7.11">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.11"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.11"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -255,7 +255,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.10" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.11" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -284,7 +284,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
   <div id="homeCare" class="list"></div>
   <div class="section-head"><div><h2 data-i18n="spendBreakdown">This Month’s Spending</h2><p data-i18n="spendBreakdownSub">A quick look at your cat-care expenses.</p></div></div>
   <div class="card home-spend-card">
-   <div class="month-nav"><button type="button" data-month-step="-1" aria-label="Previous month">‹</button><strong id="spendMonthLabel">December 2026</strong><button type="button" data-month-step="1" aria-label="Next month">›</button></div>
+   <div class="month-nav"><button type="button" data-month-step="-1" aria-label="Previous month">‹</button><strong id="homeSpendMonthLabel">December 2026</strong><button type="button" data-month-step="1" aria-label="Next month">›</button></div>
    <div class="home-spend-total"><span data-i18n="monthTotal">Month total</span><strong id="homeSpendTotal">RM0.00</strong></div>
    <button type="button" class="btn spend-toggle" id="spendToggle" aria-expanded="false" data-i18n="showBreakdown">Lihat pecahan ▾</button>
    <div id="homeSpendBreakdown" class="spend-breakdown"></div>
@@ -388,7 +388,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="toolbar" style="margin-top:8px"><button class="btn" id="downloadAllCatsVetSummary" type="button">Muat Turun Ringkasan Vet (Semua Kucing)</button></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.10 · Teman Kasih Care Services (<span style="white-space: nowrap;">SSM AS0517732-W</span>)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.11 · Teman Kasih Care Services (<span style="white-space: nowrap;">SSM AS0517732-W</span>)</p>
 </div></div>
 <div class="modal" id="termsModal" aria-hidden="true"><div class="dialog terms-dialog" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
  <div class="toolbar" style="justify-content:flex-end;margin-top:0"><button class="btn" type="button" id="termsLangEN">EN</button><button class="btn" type="button" id="termsLangBM">BM</button></div>
@@ -425,7 +425,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
 .inline-picker-options button{text-align:left;justify-content:flex-start}
 .inline-picker-search{width:100%;margin:0 0 8px}
 </style>
-\n<script src="./app.js?v=2.7.10" defer></script>
+\n<script src="./app.js?v=2.7.11" defer></script>
 
 <style id="v252-passport-memory-overflow">
 /* v2.6.1 passport contrast, AI memory card and narrow-screen overflow */
@@ -466,31 +466,29 @@ body,button{font-variant-ligatures:none;font-feature-settings:"liga" 0}
 .home-alert-text strong{font-weight:800!important;opacity:1!important;color:#991B1B!important}
 :root[data-theme="dark"] .home-alert-text strong{color:#FECACA!important}
 </style>
-<style id="v2710-period-slider-compact-groups">
-/* Keep the full-width bar, but cluster Year, Month and All controls without large gaps. */
+<style id="v2711-stable-period-slider">
+/* Fixed group geometry: month text changes, but the slider positions never move. */
 .period-slider{
- display:flex!important;
- flex-direction:row!important;
+ display:grid!important;
+ grid-template-columns:104px minmax(150px,1fr) 82px!important;
  align-items:center!important;
- justify-content:center!important;
- gap:8px!important;
+ justify-content:space-between!important;
+ column-gap:10px!important;
  width:100%!important;
  max-width:100%!important;
  min-width:0!important;
  min-height:48px!important;
  box-sizing:border-box!important;
  padding:4px 8px!important;
- overflow:visible!important;
+ overflow:hidden!important;
 }
 .period-slider .care-period-control{
- display:inline-flex!important;
- flex-direction:row!important;
+ display:grid!important;
+ grid-template-columns:28px minmax(0,1fr) 28px!important;
  align-items:center!important;
- justify-content:center!important;
- align-self:center!important;
+ justify-content:stretch!important;
  gap:4px!important;
- flex:0 1 auto!important;
- width:auto!important;
+ width:100%!important;
  min-width:0!important;
  height:32px!important;
  min-height:32px!important;
@@ -498,32 +496,28 @@ body,button{font-variant-ligatures:none;font-feature-settings:"liga" 0}
  padding:0!important;
 }
 .period-slider .care-period-control strong{
- display:inline-flex!important;
- flex:0 1 auto!important;
+ display:flex!important;
  align-items:center!important;
  justify-content:center!important;
- align-self:center!important;
+ width:100%!important;
+ min-width:0!important;
  height:30px!important;
  min-height:30px!important;
- min-width:0!important;
- width:auto!important;
- line-height:1!important;
  margin:0!important;
  padding:0!important;
+ line-height:1!important;
+ font-size:12px!important;
  text-align:center!important;
- vertical-align:middle!important;
  white-space:nowrap!important;
  overflow:visible!important;
 }
 .period-slider .care-period-control .btn{
- display:inline-flex!important;
+ display:flex!important;
  align-items:center!important;
  justify-content:center!important;
- align-self:center!important;
- flex:0 0 26px!important;
- width:26px!important;
- min-width:26px!important;
- max-width:26px!important;
+ width:28px!important;
+ min-width:28px!important;
+ max-width:28px!important;
  height:30px!important;
  min-height:30px!important;
  margin:0!important;
@@ -531,25 +525,30 @@ body,button{font-variant-ligatures:none;font-feature-settings:"liga" 0}
  line-height:1!important;
 }
 .period-slider .care-all-toggle{
- display:inline-flex!important;
+ display:flex!important;
  align-items:center!important;
  justify-content:center!important;
- align-self:center!important;
- flex:0 0 auto!important;
+ justify-self:stretch!important;
+ width:100%!important;
+ min-width:0!important;
  height:30px!important;
  min-height:30px!important;
- white-space:nowrap!important;
  margin:0!important;
- padding:4px 9px!important;
+ padding:4px 8px!important;
  line-height:1!important;
  font-size:12px!important;
+ white-space:nowrap!important;
 }
 @media(max-width:390px){
- .period-slider{gap:6px!important;padding:4px 6px!important}
- .period-slider .care-period-control{gap:3px!important}
- .period-slider .care-period-control .btn{flex-basis:23px!important;width:23px!important;min-width:23px!important;max-width:23px!important}
+ .period-slider{
+  grid-template-columns:90px minmax(128px,1fr) 72px!important;
+  column-gap:6px!important;
+  padding:4px 6px!important;
+ }
+ .period-slider .care-period-control{grid-template-columns:24px minmax(0,1fr) 24px!important;gap:3px!important}
+ .period-slider .care-period-control .btn{width:24px!important;min-width:24px!important;max-width:24px!important}
  .period-slider .care-period-control strong{font-size:11px!important;letter-spacing:-.2px}
- .period-slider .care-all-toggle{padding:4px 7px!important;font-size:11px!important}
+ .period-slider .care-all-toggle{font-size:11px!important;padding:4px 5px!important}
 }
 </style>
 </body>
