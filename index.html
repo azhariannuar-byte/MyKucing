@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.4.1">
-<link rel="icon" href="./assets/icon-192.png?v=2.4.1">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.4.1"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.4.1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.4.2">
+<link rel="icon" href="./assets/icon-192.png?v=2.4.2">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.4.2"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.4.2"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -48,6 +48,7 @@ main{width:100%;padding:8px 16px 26px}
 .section-head p{font-size:11px;color:var(--muted);margin:3px 0 0;line-height:1.45}
 .btn{border:1px solid var(--line);border-radius:999px;padding:10px 14px;background:var(--surface2);color:var(--text);font-weight:700;font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;box-shadow:none}
 .btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+button:disabled{opacity:.45;cursor:not-allowed}#acceptTermsBtn:not(:disabled){opacity:1}
 .btn.ghost{background:transparent}.btn.danger{color:#B4533C}
 .btn svg{width:16px;height:16px;flex:none}
 .cat-grid{display:grid;grid-template-columns:1fr;gap:9px}
@@ -188,7 +189,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.4.1" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.4.2" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -291,7 +292,7 @@ html,body{max-width:100%;overflow-x:hidden}
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.4.1 · Teman Kasih Care Services (SSM AS0517732-W)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.4.2 · Teman Kasih Care Services (SSM AS0517732-W)</p>
 </div></div>
 <div class="modal" id="termsModal" aria-hidden="true"><div class="dialog terms-dialog" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
  <div class="toolbar" style="justify-content:flex-end;margin-top:0"><button class="btn" type="button" id="termsLangEN">EN</button><button class="btn" type="button" id="termsLangBM">BM</button></div>
@@ -302,5 +303,5 @@ html,body{max-width:100%;overflow-x:hidden}
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="./app.js?v=2.4.1" defer></script>
+<script src="./app.js?v=2.4.2" defer></script>
 </body></html>
