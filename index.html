@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.4.3">
-<link rel="icon" href="./assets/icon-192.png?v=2.4.3">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.4.3"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.4.3"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.4.4">
+<link rel="icon" href="./assets/icon-192.png?v=2.4.4">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.4.4"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.4.4"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -168,7 +168,7 @@ html,body{max-width:100%;overflow-x:hidden}
 
 
 /* v2.3.5 cat family strip and product photo capture */
-.cat-family-strip{display:flex;align-items:center;justify-content:flex-start;gap:0;width:100%;min-width:0;margin:8px 0 17px;padding:8px 10px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.cat-family-strip{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;width:100%;min-width:0;margin:8px 0 17px;padding:8px 10px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .cat-avatar-scroll{display:flex;align-items:center;gap:10px;min-width:0;width:100%;flex:1;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .cat-avatar-scroll::-webkit-scrollbar{display:none}
 .cat-avatar-item{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0;max-width:112px}
@@ -183,13 +183,23 @@ html,body{max-width:100%;overflow-x:hidden}
 .product-photo-preview img{display:block;max-width:100%;max-height:160px;object-fit:contain}.cat-photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cat-photo-editor{display:flex;align-items:center;gap:13px;margin-top:10px}.cat-photo-preview{width:112px;height:112px;flex:0 0 112px;position:relative;border-radius:50%;overflow:hidden;border:1px solid var(--line);background:var(--surface2);display:grid;place-items:center;margin-top:0;color:var(--muted);font-size:10px;touch-action:none;cursor:grab;user-select:none}.cat-photo-preview img{position:absolute;max-width:none;max-height:none;width:auto;height:auto;object-fit:fill;transform:translate(-50%,-50%);pointer-events:none;user-select:none}.cat-photo-controls{display:grid;gap:6px;min-width:0;flex:1}.cat-photo-controls label{font-size:12px;font-weight:700}.cat-photo-controls input{width:100%;accent-color:var(--primary)}.cat-photo-controls small{font-size:10px;line-height:1.35;color:var(--muted)}.terms-dialog{max-height:90vh}.terms-clause{margin:12px 0}.terms-clause strong{display:block;font-size:13px;margin-bottom:3px}.terms-clause p{font-size:12px;line-height:1.55;margin:0;color:var(--muted)}.terms-actions{display:flex;gap:8px;align-items:center;justify-content:flex-end}.terms-consent{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.45;margin:15px 0}.terms-consent input{width:18px;height:18px;flex:none;margin-top:1px}.legal-proof-actions{display:flex;gap:8px;flex-wrap:wrap}.header-controls .icon-btn{height:42px;width:42px;min-width:42px;flex-basis:42px}.language-toggle{height:42px}
 .product-list-thumb{width:42px;height:42px;flex:0 0 42px;border-radius:9px;object-fit:cover;border:1px solid var(--line)}
 
+
+/* v2.4.4: home cat count and searchable breed picker */
+.cat-count-summary{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.01em;padding:0 2px 7px;}
+.breed-picker{position:relative;width:100%;}
+.breed-picker input{width:100%;}
+.breed-options{position:absolute;z-index:30;top:calc(100% + 5px);left:0;right:0;max-height:220px;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(20,35,28,.14);padding:5px;}
+.breed-options[hidden]{display:none;}
+.breed-option{display:block;width:100%;border:0;background:transparent;color:var(--text);text-align:left;padding:10px 11px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer;}
+.breed-option:hover,.breed-option:focus{background:var(--soft);outline:none;}
+.breed-empty{padding:10px 11px;color:var(--muted);font-size:12px;}
 </style>
 </head>
 <body>
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.4.3" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.4.4" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -292,7 +302,7 @@ html,body{max-width:100%;overflow-x:hidden}
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.4.3 · Teman Kasih Care Services (SSM AS0517732-W)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.4.4 · Teman Kasih Care Services (SSM AS0517732-W)</p>
 </div></div>
 <div class="modal" id="termsModal" aria-hidden="true"><div class="dialog terms-dialog" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
  <div class="toolbar" style="justify-content:flex-end;margin-top:0"><button class="btn" type="button" id="termsLangEN">EN</button><button class="btn" type="button" id="termsLangBM">BM</button></div>
@@ -303,5 +313,5 @@ html,body{max-width:100%;overflow-x:hidden}
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="./app.js?v=2.4.3" defer></script>
+<script src="./app.js?v=2.4.4" defer></script>
 </body></html>
