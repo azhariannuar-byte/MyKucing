@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const APP_VERSION = '2.7.0';
+const APP_VERSION = '2.7.1';
 const TERMS_KEY='mykucing_terms_accepted_v1';
 let termsLanguage='bm';
 const DB_NAME='mykucing_local_v2', DB_VERSION=1, STORE_NAME='records';
@@ -216,14 +216,14 @@ async function renderUnsafe(){
  const putText=(id,value)=>{const el=$('#'+id);if(el)el.textContent=value;};
  const putHTML=(id,value)=>{const el=$('#'+id);if(el)el.innerHTML=value;};putText('memoryAiKicker',lang==='bm'?'MyKucing kata:':'MyKucing says:');putText('memoryAiCopy',lang==='bm'?'Setiap gambar menyimpan cerita tersendiri. Tidak lama lagi, MyKucing akan membantu anda melihat keunikan Si Comel melalui postur yang tenang, bulu yang berseri dan warna yang tersendiri.':'Every photo tells a story. Soon, MyKucing will help you notice your cat’s calm posture, glossy coat and unique colors.');putText('memoryAiButton',lang==='bm'?'Ulasan AI Si Comel (Akan Datang)':'AI Review of Your Cat (Coming Soon)');
  const month=selectedSpendMonth;
+ const [monthYear,monthNumber]=String(month||today().slice(0,7)).split('-').map(Number);
+ const monthDate=new Date(monthYear,monthNumber-1,1);
  const monthExpenses=expenses.filter(x=>String(x.date||'').startsWith(month));
  const spent=monthExpenses.reduce((sum,x)=>sum+Number(x.amount||0),0);
  putText('statCats',cats.length);
  const catStrip=$('#catFamilyStrip');if(catStrip){catStrip.innerHTML=`<div class="cat-count-summary">${esc(t('totalCatsLabel'))} : ${cats.length}</div><div class="cat-avatar-scroll">${cats.map(c=>`<div class="cat-avatar-item" title="${esc(c.name)}"><span class="cat-avatar">${c.photo?`<img src="${esc(c.photo)}" alt="">`:`${esc(String(c.name||'?').trim().charAt(0).toUpperCase())}`}</span><small>${esc(c.name)}</small></div>`).join('')||`<span class="cat-strip-empty">${esc(t('emptyCats'))}</span>`}</div>`;}
  putText('expenseTotal',money(monthExpenses.reduce((sum,x)=>sum+Number(x.amount||0),0)));putText('spendYearLabel',String(monthYear));putText('spendMonthLabel',monthDate.toLocaleDateString(lang==='bm'?'ms-MY':'en-MY',{month:'long'}));
  putText('homeSpendTotal',money(spent));
- const [monthYear,monthNumber]=month.split('-').map(Number);
- const monthDate=new Date(monthYear,monthNumber-1,1);
  putText('spendMonthLabel',monthDate.toLocaleDateString(lang==='bm'?'ms-MY':'en-MY',{month:'long',year:'numeric'}));
  putHTML('allCats',cats.map(catCard).join('')||empty(t('emptyCats')));
  const stockKinds=[

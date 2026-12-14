@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.7.0">
-<link rel="icon" href="./assets/icon-192.png?v=2.7.0">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.0"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.7.1">
+<link rel="icon" href="./assets/icon-192.png?v=2.7.1">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.1"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -236,13 +236,26 @@ html,body{max-width:100%;overflow-x:hidden}
 .memory-cat-filters{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.memory-filter{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);padding:7px 11px;font-size:11px}.memory-filter.active{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);font-weight:800}.memory-filter-head{margin:0 0 12px}.memory-photo-count{display:block;color:var(--muted);font-size:11px;margin:2px 0 8px}.memory-limit-notice:empty{display:none}.memory-limit-notice{margin:4px 0 8px;color:var(--terracotta);font-size:11px}.memory-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.memory-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:var(--surface);padding:8px;display:flex;flex-direction:column;gap:7px}.memory-card-image{aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--surface2)}.memory-card-image img{width:100%;height:100%;object-fit:cover}.memory-card-copy{min-width:0}.memory-card-copy strong,.memory-card-copy small{display:block;overflow-wrap:anywhere}.memory-card-copy small{color:var(--muted);font-size:10px;margin-top:3px}.memory-card>.btn{align-self:flex-start}.memory-photo-preview{min-height:92px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--muted);font-size:12px;overflow:hidden}.memory-photo-preview img{width:100%;max-height:220px;object-fit:contain}.certificate-preview{margin-top:8px;max-height:180px;overflow:hidden}.certificate-preview img{max-width:100%;max-height:180px;object-fit:contain;border-radius:10px}
 @media(min-width:600px){.passport-screen{max-width:600px;margin:0 auto;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}.passport-modal{background:rgba(0,0,0,.5)}}
 
+
+/* v2.7.1: Care header stacks the description above its action row on narrow phones. */
+.care-section-head{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:21px 1px 11px;min-width:0}
+.care-section-title{width:100%;min-width:0}
+.care-section-title h2{font-size:16px;margin:0;letter-spacing:-.4px;font-weight:750}
+.care-section-title p{font-size:11px;color:var(--muted);margin:3px 0 0;line-height:1.45}
+.care-section-actions{display:flex;flex-direction:row;align-items:center;gap:8px;width:100%;min-width:0}
+.care-section-actions .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding-left:9px;padding-right:9px;font-size:12px}
+:root[data-theme="dark"] .memory-ai-review{background:var(--surface2);border-color:var(--border);color:var(--text);box-shadow:none}
+:root[data-theme="dark"] .memory-ai-kicker{color:#A7D7B7}
+:root[data-theme="dark"] .memory-ai-review p{color:#E7E2DC}
+:root[data-theme="dark"] .memory-ai-coming{background:rgba(134,239,172,.10);border-color:rgba(134,239,172,.22);color:#B9E8C7}
+
 </style>
 </head>
 <body>
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.0" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.1" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -290,7 +303,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <div id="allCats" class="cat-grid"></div>
  </section>
  <section id="panel-care" class="panel">
-  <div class="section-head"><div><h2 data-i18n="careTitle">Health & care</h2><p data-i18n="careSub">Vaccination, deworming, medication and vet visits.</p></div><button class="btn primary" data-action="add-care" data-i18n="addReminder"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M12 5v14M5 12h14"/></svg>Add reminder</button><button type="button" class="btn" data-action="add-symptom">+ Rekod Simptom</button></div>
+  <div class="care-section-head"><div class="care-section-title"><h2 data-i18n="careTitle">Health & care</h2><p data-i18n="careSub">Vaccination, deworming, medication and vet visits.</p></div><div class="care-section-actions"><button class="btn primary" data-action="add-care" data-i18n="addReminder"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M12 5v14M5 12h14"/></svg>Add reminder</button><button type="button" class="btn" data-action="add-symptom">+ Rekod Simptom</button></div></div>
   <div class="care-month-filter care-period-filter"><div class="care-period-control"><button type="button" class="btn" data-care-year-step="-1" aria-label="Previous year">‹</button><strong id="careYearLabel">2026</strong><button type="button" class="btn" data-care-year-step="1" aria-label="Next year">›</button></div><div class="care-period-control"><button type="button" class="btn" data-care-month-step="-1" aria-label="Previous month">‹</button><strong id="careMonthLabel">Disember</strong><button type="button" class="btn" data-care-month-step="1" aria-label="Next month">›</button></div><button type="button" class="btn care-all-toggle" id="careShowAll">Semua</button></div>
   <div id="careList" class="list"></div>
   <p class="notice" data-i18n="careNote">Reminder status is based only on dates and schedules entered by you. MyKucing does not create veterinary schedules.</p>
@@ -368,7 +381,7 @@ html,body{max-width:100%;overflow-x:hidden}
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.0 · Teman Kasih Care Services (SSM AS0517732-W)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.1 · Teman Kasih Care Services (SSM AS0517732-W)</p>
 </div></div>
 <div class="modal" id="termsModal" aria-hidden="true"><div class="dialog terms-dialog" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
  <div class="toolbar" style="justify-content:flex-end;margin-top:0"><button class="btn" type="button" id="termsLangEN">EN</button><button class="btn" type="button" id="termsLangBM">BM</button></div>
@@ -382,7 +395,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="care-photo-viewer" id="carePhotoViewer" aria-hidden="true"><button type="button" class="close" data-care-photo-close aria-label="Close">×</button><img id="carePhotoViewerImage" alt="Care record photo"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="./app.js?v=2.7.0" defer></script>
+<script src="./app.js?v=2.7.1" defer></script>
 
 <style id="v252-passport-memory-overflow">
 /* v2.6.1 passport contrast, AI memory card and narrow-screen overflow */
