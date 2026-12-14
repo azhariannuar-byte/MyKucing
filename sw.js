@@ -1,13 +1,13 @@
-const CACHE_NAME = 'mykucing-cache-v2.6.2';
+const CACHE_NAME = 'mykucing-cache-v2.6.3';
 const APP_PREFIX = 'mykucing-cache-';
 const CORE = [
   './',
   './index.html',
-  './app.js?v=2.6.2',
-  './manifest.json?v=2.6.2',
-  './assets/mykucing-logo.png?v=2.6.2',
-  './assets/icon-192.png?v=2.6.2',
-  './assets/icon-512.png?v=2.6.2'
+  './app.js?v=2.6.3',
+  './manifest.json?v=2.6.3',
+  './assets/mykucing-logo.png?v=2.6.3',
+  './assets/icon-192.png?v=2.6.3',
+  './assets/icon-512.png?v=2.6.3'
 ];
 
 self.addEventListener('install', event => {
