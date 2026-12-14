@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mykucing-cache-v2.7.17';
+const CACHE_NAME = 'mykucing-cache-v2.7.18';
 const APP_PREFIX = 'mykucing-cache-';
 const CORE = [
   './',
