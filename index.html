@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.6.3">
-<link rel="icon" href="./assets/icon-192.png?v=2.6.3">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.6.3"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.6.3"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.6.4">
+<link rel="icon" href="./assets/icon-192.png?v=2.6.4">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.6.4"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.6.4"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -242,7 +242,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.6.3" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.6.4" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -313,7 +313,6 @@ html,body{max-width:100%;overflow-x:hidden}
  <section id="panel-products" class="explore-content">
   <button class="back-link" data-explore-back data-i18n="backExplore">← Explore</button>
   <div class="section-head"><div><h2 data-i18n="foodLitter">Food & litter</h2><p data-i18n="productsSub">Keep the products used in your household.</p></div><button class="btn primary" data-action="add-product" data-i18n="addProduct"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M12 5v14M5 12h14"/></svg>Add product</button></div>
-  <div class="card ai-dropzone" style="padding:18px;margin:0 0 14px;border:1px dashed var(--green);background:var(--surface2);text-align:center"><strong>Scan Food or Litter Packaging</strong><p style="color:var(--muted);margin:5px 0 10px;font-size:13px">DVS Malaysia, AAFCO & FEDIAF objective breakdown · Coming Soon</p><button type="button" class="btn" id="scanProductBtn">Coming Soon</button></div>
   <div id="productList" class="list"></div>
   <p class="notice" data-i18n="foodDisclaimer">Food and litter information is educational only. It does not replace your veterinarian’s dietary or medical advice.</p>
  </section>
@@ -332,7 +331,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <button class="back-link" data-explore-back data-i18n="backExplore">← Explore</button>
   <div class="section-head"><div><h2 data-care-products-title>Flea, Dewormer &amp; Shampoo</h2><p data-care-products-sub>Check product labels and cat-safety insights.</p></div><button class="btn primary" data-action="add-careProduct" data-i18n-care-product-add>+ Add care product</button></div>
   <article class="card care-ai-insight"><strong data-care-ai-title>AI Product &amp; Label Insight</strong><p data-care-ai-copy>Take a photo of the box or bottle to review visible active ingredients, cat-specific safety warnings (including dog-only ingredients such as permethrin), and any minimum kitten age or weight stated on the label. Always verify the full label and ask your veterinarian before use.</p><button type="button" class="btn" id="analyzeCareProductBtn" data-care-ai-button>Semak Label dengan AI (Akan Datang)</button><input type="file" id="careProductLabelInput" accept="image/*" capture="environment" hidden></article>
-  <div class="section-head"><div><h3 data-care-products-saved>Saved care products</h3></div><button class="btn primary" data-action="add-careProduct" data-care-product-add>+ Add care product</button></div>
+  <div class="section-head"><div><h3 data-care-products-saved>Saved care products</h3></div></div>
   <div id="careProductList" class="list"></div>
   <p class="notice" data-care-product-disclaimer>General product-recording and label-reading information only. This is not veterinary advice, a diagnosis or a treatment recommendation. Confirm product suitability and dosing with your veterinarian.</p>
  </section>
@@ -355,6 +354,7 @@ html,body{max-width:100%;overflow-x:hidden}
  <div class="dialog-head"><h2 id="modalTitle">Add item</h2><button class="close" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <form id="itemForm"></form>
 </div></div>
+<div class="product-ai-modal" id="productAiModal" aria-hidden="true"><section class="product-ai-sheet" role="dialog" aria-modal="true" aria-labelledby="productAiModalTitle"><header class="product-ai-head"><div><small>MYKUCING · AI LABEL REVIEW</small><h2 id="productAiModalTitle">AI Product Check</h2></div><button type="button" class="close" data-product-ai-close aria-label="Close">×</button></header><div class="product-ai-identity"><div id="productAiPhoto" class="product-ai-photo"></div><div><strong id="productAiName">Product</strong><small id="productAiType">Type</small></div></div><div id="productAiPhotoPrompt" class="product-ai-photo-prompt"><p id="productAiPhotoPromptText">Belum ada gambar label untuk produk ini.</p><button type="button" class="btn" data-product-ai-photo-pick id="productAiPhotoPick">Ambil Gambar Label</button><input type="file" id="productAiPhotoInput" accept="image/*" capture="environment" hidden></div><div class="product-ai-evaluation"><strong>DVS Malaysia · AAFCO · FEDIAF</strong><p id="productAiStatus">Akan diaktifkan selepas sambungan AI</p><div class="product-ai-safety-note"><span id="productAiEvaluationCopy">Label and ingredient observations will be shown here after the secure AI service is connected.</span></div></div><button type="button" class="btn primary" data-product-ai-close>Tutup</button></section></div>
 <div class="modal" id="settingsModal" aria-hidden="true"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
  <div class="dialog-head"><h2 id="settingsTitle" data-i18n="settings">Settings</h2><button class="close" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="field"><label data-i18n="ownerName">Your name</label><input id="ownerInput" maxlength="18" autocomplete="name"><button class="btn primary" id="saveOwnerBtn" type="button" style="margin-top:8px" data-i18n="saveOwner">Save name</button></div>
@@ -366,7 +366,7 @@ html,body{max-width:100%;overflow-x:hidden}
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.6.3 · Teman Kasih Care Services (SSM AS0517732-W)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.6.4 · Teman Kasih Care Services (SSM AS0517732-W)</p>
 </div></div>
 <div class="modal" id="termsModal" aria-hidden="true"><div class="dialog terms-dialog" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
  <div class="toolbar" style="justify-content:flex-end;margin-top:0"><button class="btn" type="button" id="termsLangEN">EN</button><button class="btn" type="button" id="termsLangBM">BM</button></div>
@@ -380,7 +380,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="care-photo-viewer" id="carePhotoViewer" aria-hidden="true"><button type="button" class="close" data-care-photo-close aria-label="Close">×</button><img id="carePhotoViewerImage" alt="Care record photo"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="./app.js?v=2.6.3" defer></script>
+<script src="./app.js?v=2.6.4" defer></script>
 
 <style id="v252-passport-memory-overflow">
 /* v2.6.1 passport contrast, AI memory card and narrow-screen overflow */
@@ -487,10 +487,13 @@ header,.app-header,.header-actions,.header-controls{max-width:100%;min-width:0;b
 </style>
 
 <style id="v263-cat-notes-product-care-refinements">
-/* v2.6.3 refinements */
+/* v2.6.4 refinements */
 .cat-memory-thumbs.is-empty{display:block;min-height:0;margin:4px 0 0;padding:0;border:0;background:transparent}.cat-memory-empty{display:block;color:var(--muted);font-size:12px;font-style:italic;line-height:1.4;padding:0;margin:0}.passport-notes-card{white-space:pre-wrap}
 .brand-suggestion-wrap{margin-top:9px}.brand-suggestion-wrap>small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.brand-suggestion-chips{display:flex;gap:6px;flex-wrap:wrap}.brand-suggestion-chips .btn{font-size:10px;padding:6px 9px;min-height:30px}
 .purchase-date-pill{flex:0 0 auto;font-size:10px;white-space:nowrap;background:var(--soft);color:var(--primary);padding:6px 9px}.product-record-row{flex-wrap:wrap;align-items:center}.product-record-row .list-main{flex:1 1 100%;min-width:0}.product-record-row .ai-product-coming{flex:1 1 100%;white-space:normal;font-size:10px}.product-record-row .btn{flex:0 0 auto}
 .care-period-filter{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:nowrap;width:100%;min-width:0}.care-period-control{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;flex:1 1 0}.care-period-control strong{min-width:42px;text-align:center;font-size:12px;white-space:nowrap}.care-period-control .btn{flex:0 0 auto;padding:7px 9px;min-width:32px}.care-all-toggle{flex:0 0 auto;white-space:nowrap;flex-shrink:0;padding:8px 13px}.care-record-row{display:flex;flex-direction:column;align-items:stretch;gap:9px;width:100%;min-width:0}.care-record-main{display:block;width:100%;max-width:100%;min-width:0}.care-record-main strong,.care-record-main small{display:block;width:100%;overflow-wrap:anywhere}.care-record-actions{display:flex;flex-direction:row;align-items:center;gap:6px;flex-wrap:nowrap;width:100%;min-width:0}.care-record-actions>*{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;padding:7px 5px;font-size:10px}.care-record-actions .pill{display:inline-flex;justify-content:center}.care-record-actions .btn{width:auto}
 @media(max-width:380px){.care-period-filter{gap:4px}.care-period-control{gap:2px}.care-period-control strong{font-size:11px;min-width:35px}.care-period-control .btn{min-width:27px;padding:6px}.care-all-toggle{padding:7px 9px;font-size:10px}.care-record-actions{gap:4px}.care-record-actions>*{font-size:9px;padding:7px 3px}}
+
+.product-ai-modal{display:none;position:fixed;inset:0;z-index:1700;background:rgba(15,22,17,.52);align-items:flex-end;justify-content:center;padding:0}.product-ai-modal.open{display:flex}.product-ai-sheet{width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:var(--surface);border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.2)}.product-ai-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.product-ai-head small{font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:700}.product-ai-head h2{margin:4px 0 0;font-size:19px}.product-ai-head .close{border:0;background:var(--surface2);border-radius:50%;width:36px;height:36px;font-size:24px;color:var(--text)}.product-ai-identity{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.product-ai-identity strong,.product-ai-identity small{display:block}.product-ai-identity small{color:var(--muted);margin-top:3px}.product-ai-photo{width:82px;height:82px;border-radius:14px;background:var(--surface2);overflow:hidden;flex:0 0 82px;display:grid;place-items:center}.product-ai-photo img{width:100%;height:100%;object-fit:cover}.product-ai-photo-prompt{padding:12px 0}.product-ai-photo-prompt p{font-size:13px;color:var(--muted);margin:0 0 9px}.product-ai-evaluation{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0 16px}.product-ai-evaluation strong{font-size:13px}.product-ai-evaluation p{font-size:13px;margin:8px 0;color:var(--muted)}.product-ai-safety-note{font-size:12px;line-height:1.5;color:var(--muted)}.product-ai-sheet>.btn{width:100%}
+.care-period-filter{padding:6px 10px!important;min-height:36px;gap:6px}.care-period-filter .care-period-control .btn,.care-period-filter>.btn{padding:6px 10px!important;min-height:30px;font-size:13px!important}.care-period-filter .care-period-control strong{font-size:13px!important}.care-period-filter .care-all-toggle{flex-shrink:0;white-space:nowrap}
 </style>
