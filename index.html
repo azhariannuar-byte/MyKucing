@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.7.11">
-<link rel="icon" href="./assets/icon-192.png?v=2.7.11">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.11"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.11"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.7.12">
+<link rel="icon" href="./assets/icon-192.png?v=2.7.12">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.12"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.12"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -255,7 +255,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.11" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.12" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -342,9 +342,9 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
  </section>
  <section id="panel-care-products" class="explore-content">
   <button class="back-link" data-explore-back data-i18n="backExplore">← Back</button>
-  <div class="section-head"><div><h2 data-care-products-title>Flea, Dewormer &amp; Shampoo</h2><p data-care-products-sub>Check product labels and cat-safety insights.</p></div><button class="btn primary" data-action="add-careProduct" data-i18n-care-product-add>+ Add care product</button></div>
+  <div class="section-head care-product-intro"><div><h2 data-care-products-title>Flea, Dewormer &amp; Shampoo</h2><p data-care-products-sub>Check product labels and cat-safety insights.</p></div></div>
   
-  <div class="section-head"><div><h3 data-care-products-saved>Saved care products</h3></div></div>
+  <div class="section-head care-product-saved-head"><div><h3 data-care-products-saved>Saved care products</h3></div><button class="btn primary" data-action="add-careProduct" data-i18n-care-product-add>+ Add care product</button></div>
   <div id="careProductList" class="list"></div>
   <p class="notice" data-care-product-disclaimer>General product-recording and label-reading information only. This is not veterinary advice, a diagnosis or a treatment recommendation. Confirm product suitability and dosing with your veterinarian.</p>
  </section>
@@ -388,7 +388,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="toolbar" style="margin-top:8px"><button class="btn" id="downloadAllCatsVetSummary" type="button">Muat Turun Ringkasan Vet (Semua Kucing)</button></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.11 · Teman Kasih Care Services (<span style="white-space: nowrap;">SSM AS0517732-W</span>)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.12 · Teman Kasih Care Services (<span style="white-space: nowrap;">SSM AS0517732-W</span>)</p>
 </div></div>
 <div class="modal" id="termsModal" aria-hidden="true"><div class="dialog terms-dialog" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
  <div class="toolbar" style="justify-content:flex-end;margin-top:0"><button class="btn" type="button" id="termsLangEN">EN</button><button class="btn" type="button" id="termsLangBM">BM</button></div>
@@ -425,7 +425,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
 .inline-picker-options button{text-align:left;justify-content:flex-start}
 .inline-picker-search{width:100%;margin:0 0 8px}
 </style>
-\n<script src="./app.js?v=2.7.11" defer></script>
+\n<script src="./app.js?v=2.7.12" defer></script>
 
 <style id="v252-passport-memory-overflow">
 /* v2.6.1 passport contrast, AI memory card and narrow-screen overflow */
@@ -549,6 +549,28 @@ body,button{font-variant-ligatures:none;font-feature-settings:"liga" 0}
  .period-slider .care-period-control .btn{width:24px!important;min-width:24px!important;max-width:24px!important}
  .period-slider .care-period-control strong{font-size:11px!important;letter-spacing:-.2px}
  .period-slider .care-all-toggle{font-size:11px!important;padding:4px 5px!important}
+}
+</style>
+<style id="v2712-care-product-heading-layout">
+#panel-care-products .care-product-intro{
+ display:block!important;
+ width:100%!important;
+ margin-bottom:22px!important;
+}
+#panel-care-products .care-product-intro>div{width:100%!important;min-width:0!important}
+#panel-care-products .care-product-intro h2{white-space:normal}
+#panel-care-products .care-product-saved-head{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:space-between!important;flex-wrap:nowrap!important;gap:8px!important;width:100%!important;
+}
+#panel-care-products .care-product-saved-head>div{flex:1 1 auto!important;min-width:0!important}
+#panel-care-products .care-product-saved-head h3{margin:0!important}
+#panel-care-products .care-product-saved-head [data-i18n-care-product-add]{
+ flex:0 0 auto!important;max-width:55%!important;padding:9px 12px!important;font-size:11.5px!important;
+}
+@media(max-width:390px){
+ #panel-care-products .care-product-saved-head{gap:6px!important}
+ #panel-care-products .care-product-saved-head [data-i18n-care-product-add]{padding:8px 10px!important;font-size:10.5px!important}
 }
 </style>
 </body>

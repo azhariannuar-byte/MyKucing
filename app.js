@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const APP_VERSION = '2.7.11';
+const APP_VERSION = '2.7.12';
 const TERMS_KEY='mykucing_terms_accepted_v1';
 let termsLanguage='bm';
 const DB_NAME='mykucing_local_v2', DB_VERSION=1, STORE_NAME='records';
