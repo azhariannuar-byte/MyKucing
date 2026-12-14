@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const APP_VERSION = '2.7.12';
+const APP_VERSION = '2.7.13';
 const TERMS_KEY='mykucing_terms_accepted_v1';
 let termsLanguage='bm';
 const DB_NAME='mykucing_local_v2', DB_VERSION=1, STORE_NAME='records';
@@ -125,6 +125,15 @@ function setLang(v){
  lang=v==='bm'?'bm':'en';storageSet(PREF.lang,lang);
  document.documentElement.lang=lang==='bm'?'ms':'en';
  const careAllButton=$('#careShowAll'),spendAllButton=$('#spendShowAll');if(careAllButton)careAllButton.textContent=lang==='bm'?'Semua':'All';if(spendAllButton)spendAllButton.textContent=lang==='bm'?'Semua':'All';const footerTagline=$('#footerTagline');if(footerTagline)footerTagline.textContent=lang==='bm'?'Setiap kucing adalah anugerah dan amanah.':'Every cat deserves to be cared for.';
+ const vetIntro=$('#vetIntro'),vetAttribution=$('.vet-attribution'),vetRefresh=$('#refreshVetLocation'),vetAreaLabel=$('#vetAreaLabel'),vetAreaInput=$('#vetAreaSearch'),vetUseArea=$('#vetUseArea'),vetUseGps=$('#vetUseGps');
+ if(vetIntro)vetIntro.textContent=lang==='bm'?'Cari klinik veterinar berhampiran lokasi semasa anda, lengkap dengan jarak, panggilan terus, Google Maps dan Waze.':'Find veterinary clinics near your current location, with distance, direct calls, Google Maps and Waze.';
+ if(vetAttribution)vetAttribution.textContent=lang==='bm'?'Nama kawasan berdasarkan OpenStreetMap · Photon.':'Place names provided using OpenStreetMap · Photon.';
+ if(vetRefresh)vetRefresh.textContent=vetText('refresh');
+ if(vetAreaLabel)vetAreaLabel.textContent=vetText('searchArea');
+ if(vetAreaInput)vetAreaInput.placeholder=vetText('areaPlaceholder');
+ if(vetUseArea)vetUseArea.textContent=vetText('findArea');
+ if(vetUseGps)vetUseGps.textContent=vetText('useGps');
+ renderVetStatus();renderVetSearch();
  const cpTitle=$$('[data-care-products-title]'),cpSub=$$('[data-care-products-sub]');cpTitle.forEach(el=>el.textContent=lang==='bm'?'Ubat Kutu, Cacing & Syampu':'Flea, Dewormer & Shampoo');cpSub.forEach(el=>el.textContent=lang==='bm'?'Semak label produk dan panduan kesesuaian untuk kucing.':'Check product labels and cat-safety insights.');const cpAdd=$$('[data-care-product-add], [data-i18n-care-product-add]');cpAdd.forEach(el=>el.textContent=lang==='bm'?'+ Tambah produk penjagaan':'+ Add care product');const cpAI=$('[data-care-ai-title]'),cpCopy=$('[data-care-ai-copy]'),cpButton=$('[data-care-ai-button]'),cpSaved=$('[data-care-products-saved]'),cpDisclaimer=$('[data-care-product-disclaimer]');if(cpAI)cpAI.textContent=lang==='bm'?'Ulasan Kesesuaian AI':'AI Product & Label Insight';if(cpCopy)cpCopy.textContent=lang==='bm'?'Ambil gambar kotak atau botol untuk menyemak bahan aktif yang tertera, amaran keselamatan khusus kucing (termasuk bahan untuk anjing sahaja seperti permethrin), serta umur atau berat minimum anak kucing jika dinyatakan pada label. Semak label penuh dan rujuk doktor veterinar sebelum penggunaan.':'Take a photo of the box or bottle to review visible active ingredients, cat-specific safety warnings (including dog-only ingredients such as permethrin), and any minimum kitten age or weight stated on the label. Verify the full label and ask your veterinarian before use.';if(cpButton)cpButton.textContent=lang==='bm'?'Semak Label dengan AI (Akan Datang)':'Check Label with AI (Coming Soon)';if(cpSaved)cpSaved.textContent=lang==='bm'?'Produk penjagaan disimpan':'Saved care products';if(cpDisclaimer)cpDisclaimer.textContent=lang==='bm'?'Maklumat umum untuk merekod produk dan membaca label sahaja. Ini bukan nasihat veterinar, diagnosis atau cadangan rawatan. Sahkan kesesuaian produk dan dos dengan doktor veterinar.':'General product-recording and label-reading information only. This is not veterinary advice, a diagnosis or a treatment recommendation. Confirm product suitability and dosing with your veterinarian.';
  $$('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(t(key))el.textContent=t(key);});
  [['langEN','langTopEN','en'],['langBM','langTopBM','bm']].forEach(([settingsId,topId,value])=>{const selected=lang===value;[settingsId,topId].forEach(id=>{const el=$('#'+id);if(el){el.classList.toggle('primary',selected);el.classList.toggle('active',selected);el.setAttribute('aria-pressed',String(selected));}});});
@@ -160,6 +169,7 @@ function showExploreContent(name){
  const home=$('#panel-explore');if(home)home.classList.remove('active');
  $$('.panel').forEach(panel=>{if(panel.id!=='panel-explore')panel.classList.remove('active');});
  $$('.explore-content').forEach(panel=>panel.classList.toggle('active',panel.id==='panel-'+name));
+ if(name==='vets'&&typeof renderVetSearch==='function')renderVetSearch();
  window.scrollTo({top:0,behavior:'auto'});
 }
 function modal(open){const el=$('#formModal');if(!el)return;el.classList.toggle('open',open);el.setAttribute('aria-hidden',String(!open));if(!open){editingProductId=null;const form=$('#itemForm');if(form){form.dataset.editId='';form.dataset.kind='';form.dataset.saving='false';}}}
@@ -525,7 +535,73 @@ on('#formModal','click',e=>{if(e.target.id==='formModal')modal(false);});
 on('#themeBtn','click',()=>setTheme(theme==='dark'?'light':'dark'));
 
 on('#activateLicense','click',()=>{const input=$('#licenseInput');const r=validateLocalLicense(input?input.value:'');if(!r.valid){toast('Use TKC-XXXX-XXXX-XXXX format.');return;}storageSet('mykucing_license_v1',JSON.stringify({status:'local-format-accepted',key:r.key,activatedAt:today(),verification:'local-only'}));refreshLicense();toast('Key format accepted on this device only.');});
-let vetLocation=null,vetArea='',vetFilter='all';function renderVetSearch(){const q=vetLocation?`${vetLocation.lat},${vetLocation.lng}`:(vetArea||'veterinary clinic');const query=encodeURIComponent(vetFilter==='emergency'?'24 hour emergency veterinary clinic '+q:'veterinary clinic '+q);const box=$('#vetSearchLinks');if(box)box.innerHTML=`<a class="btn vet-action" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${query}">Google Maps</a><a class="btn vet-action" target="_blank" rel="noopener" href="https://waze.com/ul?q=${query}">Waze</a>`;const hook=window.MyKucingVetHook;if(typeof hook==='function')hook({location:vetLocation,area:vetArea,filter:vetFilter,container:$('#vetClinicResults'),onClinic:(clinic)=>clinic});}on('#refreshVetLocation','click',()=>{const label=$('#vetDetectedArea');if(!navigator.geolocation){if(label)label.textContent='GPS tidak disokong oleh browser ini.';return;}if(label)label.textContent='Mengesan lokasi…';navigator.geolocation.getCurrentPosition(pos=>{vetLocation={lat:pos.coords.latitude,lng:pos.coords.longitude};vetArea='';if(label)label.textContent=`Lokasi dikesan: ${vetLocation.lat.toFixed(5)}, ${vetLocation.lng.toFixed(5)}`;renderVetSearch();},err=>{if(label)label.textContent='Lokasi tidak dapat diakses. Masukkan kawasan atau poskod secara manual.';},{enableHighAccuracy:true,timeout:10000,maximumAge:0});});on('#vetUseArea','click',()=>{vetArea=$('#vetAreaSearch')?.value.trim()||'';vetLocation=null;const label=$('#vetDetectedArea');if(label)label.textContent=vetArea?`Kawasan carian: ${vetArea}`:'Masukkan kawasan atau poskod dahulu.';renderVetSearch();});on('#vetUseGps','click',()=>$('#refreshVetLocation')?.click());document.addEventListener('click',e=>{const f=e.target.closest('[data-vet-filter]');if(f){vetFilter=f.dataset.vetFilter;$$('[data-vet-filter]').forEach(b=>b.classList.toggle('primary',b===f));renderVetSearch();}if(e.target.closest('[data-find-vet]')){modal(false);showExploreContent('vets');renderVetSearch();}});window.MyKucingVetHook=window.MyKucingVetHook||null;/* Cloudflare Places adapter contract: assign window.MyKucingVetHook=({location,area,filter,container})=>{...}; render only provider-returned clinic records with verified phone, distance and navigation links. */
+let vetLocation=null,vetArea='',vetFilter='all',vetLocationStatus='idle',vetLocationLabel='',vetGeocodeToken=0;
+function vetText(key){
+ const words={
+  en:{refresh:'Refresh My Location',detected:'Location not detected yet.',searchArea:'Or search area / postcode',areaPlaceholder:'e.g. Shah Alam or 40150',findArea:'Search area',useGps:'Use GPS',all:'All Clinics',emergency:'24-Hour Emergency',looking:'Finding your place name…',gpsUnsupported:'GPS is not supported by this browser.',gpsDenied:'Location unavailable. Enter an area or postcode instead.',areaPrefix:'Search area:',enterArea:'Enter an area or postcode first.',noDirectory:'Live clinic listings are not connected yet.',noDirectorySub:'No clinic names or phone numbers are shown until a verified clinic directory is connected. Use the search links below to view current results.',searchGoogle:'Search clinics on Google Maps',searchWaze:'Search clinics on Waze',clinicType:'veterinary clinic',emergencyType:'24 hour emergency veterinary clinic',detectedPrefix:'Location detected:'},
+  bm:{refresh:'Kemas kini lokasi',detected:'Lokasi belum dikesan.',searchArea:'Atau cari kawasan / poskod',areaPlaceholder:'Contoh: Shah Alam atau 40150',findArea:'Cari kawasan',useGps:'Guna GPS',all:'Semua Klinik',emergency:'Kecemasan 24 Jam',looking:'Sedang mencari nama kawasan…',gpsUnsupported:'GPS tidak disokong oleh browser ini.',gpsDenied:'Lokasi tidak dapat diakses. Masukkan kawasan atau poskod secara manual.',areaPrefix:'Kawasan carian:',enterArea:'Masukkan kawasan atau poskod dahulu.',noDirectory:'Senarai klinik langsung belum disambungkan.',noDirectorySub:'Nama klinik dan nombor telefon tidak akan dipaparkan sehingga direktori klinik yang disahkan disambungkan. Gunakan pautan carian di bawah untuk melihat hasil terkini.',searchGoogle:'Cari klinik di Google Maps',searchWaze:'Cari klinik di Waze',clinicType:'klinik veterinar',emergencyType:'klinik veterinar kecemasan 24 jam',detectedPrefix:'Lokasi dikesan:'}
+ };
+ return words[lang==='bm'?'bm':'en'][key];
+}
+function renderVetStatus(){
+ const label=$('#vetDetectedArea');if(!label)return;
+ if(vetLocationStatus==='looking')label.textContent=vetText('looking');
+ else if(vetLocationStatus==='found')label.textContent=`${vetText('detectedPrefix')} ${vetLocationLabel}`;
+ else if(vetLocationStatus==='area')label.textContent=`${vetText('areaPrefix')} ${vetArea}`;
+ else if(vetLocationStatus==='error')label.textContent=vetText('gpsDenied');
+ else label.textContent=vetText('detected');
+}
+async function reverseVetGeocode(lat,lng,token){
+ try{
+  const response=await fetch(`https://photon.komoot.io/reverse?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`,{headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('Reverse geocoding unavailable');
+  const data=await response.json(),p=data?.features?.[0]?.properties||{};
+  const parts=[p.name,p.suburb,p.city||p.town||p.village,p.state].filter((v,i,arr)=>v&&arr.indexOf(v)===i);
+  if(token!==vetGeocodeToken)return;
+  vetLocationLabel=parts.length?parts.join(', '):`${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+ }catch{
+  if(token!==vetGeocodeToken)return;
+  vetLocationLabel=`${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+ }
+ vetLocationStatus='found';renderVetStatus();renderVetSearch();
+}
+function renderVetSearch(){
+ const place=vetLocation?`${vetLocation.lat},${vetLocation.lng}`:(vetArea||'near me');
+ const category=vetFilter==='emergency'?vetText('emergencyType'):vetText('clinicType');
+ const query=encodeURIComponent(`${category} ${place}`);
+ const box=$('#vetSearchLinks');
+ if(box)box.innerHTML=`<a class="btn vet-action" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${query}">${vetText('searchGoogle')}</a><a class="btn vet-action" target="_blank" rel="noopener" href="https://waze.com/ul?q=${query}">${vetText('searchWaze')}</a>`;
+ $$('[data-vet-filter]').forEach(b=>{const active=b.dataset.vetFilter===vetFilter;b.classList.toggle('primary',active);b.setAttribute('aria-pressed',String(active));b.textContent=b.dataset.vetFilter==='emergency'?vetText('emergency'):vetText('all');});
+ const container=$('#vetClinicResults'),hook=window.MyKucingVetHook;
+ if(container){
+  container.innerHTML=`<article class="card vet-directory-empty"><strong>${vetText('noDirectory')}</strong><p>${vetText('noDirectorySub')}</p></article>`;
+  if(typeof hook==='function')hook({location:vetLocation,area:vetArea,filter:vetFilter,container,onClinic:(clinic)=>clinic});
+ }
+}
+on('#refreshVetLocation','click',()=>{
+ const label=$('#vetDetectedArea');
+ if(!navigator.geolocation){vetLocationStatus='error';renderVetStatus();return;}
+ vetLocationStatus='looking';renderVetStatus();
+ navigator.geolocation.getCurrentPosition(pos=>{
+  vetLocation={lat:pos.coords.latitude,lng:pos.coords.longitude};vetArea='';const token=++vetGeocodeToken;
+  vetLocationStatus='looking';renderVetStatus();renderVetSearch();
+  reverseVetGeocode(vetLocation.lat,vetLocation.lng,token);
+ },err=>{vetLocation=null;vetLocationStatus='error';renderVetStatus();renderVetSearch();},{enableHighAccuracy:true,timeout:10000,maximumAge:0});
+});
+on('#vetUseArea','click',()=>{
+ vetArea=$('#vetAreaSearch')?.value.trim()||'';vetLocation=null;vetGeocodeToken++;
+ if(vetArea){vetLocationStatus='area';}else{vetLocationStatus='idle';}
+ renderVetStatus();renderVetSearch();
+});
+on('#vetUseGps','click',()=>$('#refreshVetLocation')?.click());
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-vet-filter]');
+ if(f){vetFilter=f.dataset.vetFilter;renderVetSearch();}
+ if(e.target.closest('[data-find-vet]')){modal(false);showExploreContent('vets');renderVetSearch();}
+});
+window.MyKucingVetHook=window.MyKucingVetHook||null;
+/* Cloudflare Places adapter contract: assign window.MyKucingVetHook=({location,area,filter,container})=>{...}; render only provider-returned clinic records with verified phone, distance and navigation links. */
+/* Cloudflare Places adapter contract: assign window.MyKucingVetHook=({location,area,filter,container})=>{...}; render only provider-returned clinic records with verified phone, distance and navigation links. */
 on('#downloadVetSummary','click',()=>downloadVetPassportSummary().catch(e=>toast(e.message)));on('#downloadAllCatsVetSummary','click',()=>downloadAllCatsVetSummary().catch(e=>toast(e.message)));let feedbackScreenshotFile=null,feedbackScreenshotUrl=null;
 on('#feedbackScreenshot','change',e=>{const file=e.target.files?.[0]||null;feedbackScreenshotFile=file;const preview=$('#feedbackScreenshotPreview'),submit=$('#submitFeedbackBtn');if(feedbackScreenshotUrl)URL.revokeObjectURL(feedbackScreenshotUrl);feedbackScreenshotUrl=file?URL.createObjectURL(file):null;if(preview)preview.innerHTML=file?`<img src="${feedbackScreenshotUrl}" alt="Screenshot preview"><small>${esc(file.name)}</small>`:'Tiada screenshot dipilih / No screenshot selected';if(submit)submit.disabled=!file;});
 on('#submitFeedbackBtn','click',()=>{if(!feedbackScreenshotFile){toast(lang==='bm'?'Sila sertakan screenshot.':'Please attach a screenshot.');return;}const description=$('#feedbackDescription')?.value.trim()||'';if(!description){toast(lang==='bm'?'Sila isi penerangan.':'Please enter a description.');return;}const topic=$('#feedbackTopic')?.value||'Lain-lain';const diagnostics={appVersion:APP_VERSION,language:lang,platform:navigator.platform||'unknown',userAgent:navigator.userAgent,online:navigator.onLine,storageMode,dbName:DB_NAME,dbVersion:DB_VERSION,screen:`${screen.width}x${screen.height}`,timestamp:new Date().toISOString(),screenshotFile:feedbackScreenshotFile.name};const body=[`Topic: ${topic}`,`Description: ${description}`,'','--- App diagnostics ---',JSON.stringify(diagnostics,null,2),'','Screenshot selected in app: '+feedbackScreenshotFile.name,'Please attach the screenshot file to this email before sending.'].join('\n');const status=$('#feedbackStatus');if(status)status.textContent=lang==='bm'?'Draf laporan disediakan. Lampirkan screenshot dalam e-mel sebelum menghantar.':'Report draft prepared. Attach the screenshot to the email before sending.';window.location.href=`mailto:temankasihcare@gmail.com?subject=${encodeURIComponent('[MyKucing Feedback] '+topic)}&body=${encodeURIComponent(body)}`;const desc=$('#feedbackDescription'),fileInput=$('#feedbackScreenshot'),submit=$('#submitFeedbackBtn'),preview=$('#feedbackScreenshotPreview');if(desc)desc.value='';if(fileInput)fileInput.value='';feedbackScreenshotFile=null;if(feedbackScreenshotUrl){URL.revokeObjectURL(feedbackScreenshotUrl);feedbackScreenshotUrl=null;}if(preview)preview.innerHTML='<span>Tiada screenshot dipilih / No screenshot selected</span>';if(submit)submit.disabled=true;});
