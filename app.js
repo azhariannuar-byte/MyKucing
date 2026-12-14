@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const APP_VERSION = '2.4.6';
+const APP_VERSION = '2.4.7';
 const TERMS_KEY='mykucing_terms_accepted_v1';
 let termsLanguage='bm';
 const DB_NAME='mykucing_local_v2', DB_VERSION=1, STORE_NAME='records';
@@ -241,11 +241,12 @@ async function renderUnsafe(){
   const finishText=finish?finish.toLocaleDateString(lang==='bm'?'ms-MY':'en-MY',{day:'numeric',month:'short',year:'numeric'}):'—';
   const bought=p.purchaseDate?new Date(p.purchaseDate+'T12:00:00').toLocaleDateString(lang==='bm'?'ms-MY':'en-MY',{day:'numeric',month:'short',year:'numeric'}):'—';
   const usageNote=kind.key==='Wet food'&&!p.dailyUsePerCat?(lang==='bm'?'Masukkan penggunaan harian setiap kucing untuk anggaran.':'Enter daily use per cat to estimate.'):(daysLeft!==null?(daysLeft<=0?(daysLeft===0?t('runsOutToday'):t('overdueBy').replace('{n}',Math.abs(daysLeft))):(daysLeft<=3?t('stockLow'):t('daysLeftLabel').replace('{n}',daysLeft)))+` · ${finishText}`:'—');
-  return `<div class="stock-row"><div><strong>${t(kind.label)}</strong><small>${esc(p.brand||p.name)} · ${lang==='bm'?'Beli':'Bought'} ${bought} · ${quantity||'—'} ${esc(unit)}</small><span class="stock-result">${t('anggaranHabis')}: ${esc(usageNote)}</span></div><button class="btn tiny" data-edit-product="${esc(p.id)}">${t('updateStock')}</button></div>`;
+  const stockTone=daysLeft===null?'':daysLeft<=0?'stock-urgent':daysLeft<=3?'stock-warning':'stock-healthy';
+  return `<div class="stock-row"><div><strong>${t(kind.label)}</strong><small>${esc(p.brand||p.name)} · ${lang==='bm'?'Beli':'Bought'} ${bought} · ${quantity||'—'} ${esc(unit)}</small><span class="stock-result ${stockTone}">${t('anggaranHabis')}: ${esc(usageNote)}</span></div><button class="btn tiny" data-edit-product="${esc(p.id)}">${t('updateStock')}</button></div>`;
  }).join('');
  window.__mykucingStockHTML=stockHTML+`<small class="notice">${t('stockEstimateNote')}</small>`;
  const careRows=care.slice().sort((a,b)=>String(a.dueDate||'9999-12-31').localeCompare(String(b.dueDate||'9999-12-31')));
- const careHTML=careRows.map(x=>`<div class="list-row"><div class="list-main"><strong>${esc(x.title||x.type||t('careRecord'))}</strong><small>${esc(catLabel(x.catId,rows))} · ${esc(x.type||'')} · ${esc(x.dueDate||'')}</small></div><span class="pill">${x.dueDate?t(dateStatus(x.dueDate)):t('upcoming')}</span><div class="row-actions"><button class="btn tiny" data-done="${esc(x.id)}">${x.done?t('reopen'):t('done')}</button><button class="btn tiny danger" data-delete="${esc(x.id)}">${t('delete')}</button></div></div>`).join('');
+ const careHTML=careRows.map(x=>{const isRestock=!!x.autoRestockProductId,stockDays=isRestock&&x.estimatedFinishDate?daysFromToday(x.estimatedFinishDate):null;const urgentRestock=isRestock&&stockDays!==null&&stockDays<=0;const displayDate=isRestock?(x.estimatedFinishDate||x.dueDate):x.dueDate;const careStatus=urgentRestock?(lang==='bm'?'Segera':'Urgent'):(x.dueDate?t(dateStatus(x.dueDate)):t('upcoming'));return `<div class="list-row"><div class="list-main"><strong>${esc(x.title||x.type||t('careRecord'))}</strong><small>${esc(catLabel(x.catId,rows))} · ${esc(x.type||'')} · ${esc(displayDate||'')}</small></div><span class="pill ${urgentRestock?'status-urgent':''}">${careStatus}</span><div class="row-actions"><button class="btn tiny" data-done="${esc(x.id)}">${x.done?t('reopen'):t('done')}</button><button class="btn tiny danger" data-delete="${esc(x.id)}">${t('delete')}</button></div></div>`;}).join('');
  putHTML('careList',careHTML||empty(t('emptyCare')));
  const activeCare=careRows.filter(x=>!x.done&&x.dueDate);
  const homeEntries=[];const groupedCare=new Map();
@@ -266,9 +267,11 @@ async function renderUnsafe(){
  homeEntries.sort((a,b)=>urgency(a)-urgency(b)||String(a.items[0].dueDate||'').localeCompare(String(b.items[0].dueDate||'')));
  const homeRowHTML=entry=>{
   const x=entry.items[0],days=daysFromToday(x.dueDate),stockDays=x.autoRestockProductId?daysFromToday(x.estimatedFinishDate):null;
-  const isLowStock=!!x.autoRestockProductId&&stockDays!==null&&stockDays<=3;
-  const pill=x.autoRestockProductId?(isLowStock?(lang==='bm'?'Stok hampir habis':'Stock running low'):(stockDays!==null?(lang==='bm'?`Habis ${stockDays} hari lagi`:`Runs out in ${stockDays}d`):countdownLabel(x.dueDate))):countdownLabel(x.dueDate);
-  const status=(days<0||isLowStock)?'overdue':'';
+  const isUrgentStock=!!x.autoRestockProductId&&stockDays!==null&&stockDays<=0;
+  const isLowStock=!!x.autoRestockProductId&&stockDays!==null&&stockDays>=1&&stockDays<=3;
+  const pill=x.autoRestockProductId?(isUrgentStock?(stockDays===0?(lang==='bm'?'Habis hari ini':'Runs out today'):(lang==='bm'?'Stok habis':'Out of stock')):(isLowStock?(lang==='bm'?'Stok hampir habis':'Stock running low'):(stockDays!==null?(lang==='bm'?`Habis ${stockDays} hari lagi`:`Runs out in ${stockDays}d`):countdownLabel(x.dueDate)))):countdownLabel(x.dueDate);
+  const status=isUrgentStock?'urgent':isLowStock?'warning':(days<0?'overdue':'');
+  const displayDate=x.autoRestockProductId?(x.estimatedFinishDate||x.dueDate):x.dueDate;
   if(entry.grouped){
    const countLabel=`${entry.items.length} ${lang==='bm'?'kucing':'cats'}`;
    const individuals=entry.items.map(item=>`<div class="home-care-individual"><span>${esc(catLabel(item.catId,rows))}</span><button class="btn tiny" data-done="${esc(item.id)}">${t('done')}</button></div>`).join('');
