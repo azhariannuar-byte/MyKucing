@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.7.1">
-<link rel="icon" href="./assets/icon-192.png?v=2.7.1">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.1"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.7.2">
+<link rel="icon" href="./assets/icon-192.png?v=2.7.2">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.2"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.2"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -255,7 +255,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.1" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.2" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -303,7 +303,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <div id="allCats" class="cat-grid"></div>
  </section>
  <section id="panel-care" class="panel">
-  <div class="care-section-head"><div class="care-section-title"><h2 data-i18n="careTitle">Health & care</h2><p data-i18n="careSub">Vaccination, deworming, medication and vet visits.</p></div><div class="care-section-actions"><button class="btn primary" data-action="add-care" data-i18n="addReminder"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M12 5v14M5 12h14"/></svg>Add reminder</button><button type="button" class="btn" data-action="add-symptom">+ Rekod Simptom</button></div></div>
+  <div class="care-section-head"><div class="care-section-title"><h2 data-i18n="careTitle">Health & care</h2><p data-i18n="careSub">Vaccination, deworming, medication and vet visits.</p></div><div class="care-section-actions"><button class="btn primary" id="addCareBtn" data-action="add-care" data-i18n="addReminder"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M12 5v14M5 12h14"/></svg>Add reminder</button><button type="button" class="btn" data-action="add-symptom">+ Rekod Simptom</button></div></div>
   <div class="care-month-filter care-period-filter"><div class="care-period-control"><button type="button" class="btn" data-care-year-step="-1" aria-label="Previous year">‹</button><strong id="careYearLabel">2026</strong><button type="button" class="btn" data-care-year-step="1" aria-label="Next year">›</button></div><div class="care-period-control"><button type="button" class="btn" data-care-month-step="-1" aria-label="Previous month">‹</button><strong id="careMonthLabel">Disember</strong><button type="button" class="btn" data-care-month-step="1" aria-label="Next month">›</button></div><button type="button" class="btn care-all-toggle" id="careShowAll">Semua</button></div>
   <div id="careList" class="list"></div>
   <p class="notice" data-i18n="careNote">Reminder status is based only on dates and schedules entered by you. MyKucing does not create veterinary schedules.</p>
@@ -378,10 +378,17 @@ html,body{max-width:100%;overflow-x:hidden}
  <div class="toolbar"><button class="btn primary" id="activateLicense" type="button" data-i18n="activateKey">Activate key</button><span class="pill trial-pill" id="licenseStatus" data-i18n="trial">Trial</span></div>
  <div class="notice" id="licenseDetails">Not activated · Key format check only; server verification is not connected.</div>
  <p class="notice" data-i18n="browserLock">Browser lock: use your main Safari or Chrome browser. Avoid Private / Incognito mode. Browser data can be lost when site data is cleared.</p>
+ <section class="settings-support-card field" aria-labelledby="supportFeedbackTitle">
+<h3 id="supportFeedbackTitle">Sokongan &amp; Maklum Balas Selepas Jualan</h3>
+<p class="notice" id="supportNotice">Dibangunkan oleh syarikat tempatan Malaysia (Teman Kasih Care Services · SSM AS0517732-W). Masa maklum balas selepas jualan adalah 72 hingga 96 jam pada hari bekerja.</p>
+<div class="field"><label for="feedbackTopic">Topik / Topic</label><select id="feedbackTopic"><option>Isu Teknikal / Paparan</option><option>Cadangan Penambahbaikan</option><option>Bantuan Kunci Akses TKC</option><option>Lain-lain</option></select></div>
+<div class="field"><label for="feedbackDescription">Penerangan / Description *</label><textarea id="feedbackDescription" rows="4" placeholder="Terangkan isu atau cadangan anda..."></textarea></div>
+<div class="field"><label for="feedbackScreenshot">Sertakan Screenshot * / Attach Screenshot *</label><label class="btn" for="feedbackScreenshot">Pilih Screenshot / Choose Screenshot</label><input id="feedbackScreenshot" type="file" accept="image/*" hidden><div id="feedbackScreenshotPreview" class="feedback-screenshot-preview">Tiada screenshot dipilih / No screenshot selected</div></div>
+<button type="button" class="btn primary" id="submitFeedbackBtn" disabled>Hantar Maklum Balas / Submit Feedback</button><p class="notice" id="feedbackStatus">Screenshot diperlukan sebelum laporan boleh disediakan. / A screenshot is required.</p></section>
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.1 · Teman Kasih Care Services (SSM AS0517732-W)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.2 · Teman Kasih Care Services (SSM AS0517732-W)</p>
 </div></div>
 <div class="modal" id="termsModal" aria-hidden="true"><div class="dialog terms-dialog" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
  <div class="toolbar" style="justify-content:flex-end;margin-top:0"><button class="btn" type="button" id="termsLangEN">EN</button><button class="btn" type="button" id="termsLangBM">BM</button></div>
@@ -395,7 +402,30 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="care-photo-viewer" id="carePhotoViewer" aria-hidden="true"><button type="button" class="close" data-care-photo-close aria-label="Close">×</button><img id="carePhotoViewerImage" alt="Care record photo"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="./app.js?v=2.7.1" defer></script>
+<style id="v272-polish">
+#panel-care .care-section-head{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+#panel-care .care-section-title{width:100%;min-width:0}
+#panel-care .care-section-actions{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;width:100%}
+#panel-care .care-section-actions .btn{flex:1 1 auto;white-space:nowrap}
+.care-period-filter{padding:4px 7px!important;min-height:32px!important;font-size:12px!important;gap:5px!important}
+.care-period-filter .btn,.care-period-filter strong{font-size:12px!important;padding:4px 7px!important;min-height:28px!important;white-space:nowrap}
+.settings-support-card{padding:14px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.settings-support-card h3{margin:0 0 8px;font-size:15px}
+.feedback-screenshot-preview{margin-top:8px;min-height:48px;padding:8px;border:1px dashed var(--border);border-radius:12px;color:var(--muted);font-size:12px}
+.feedback-screenshot-preview img{display:block;max-width:100%;max-height:180px;object-fit:contain;border-radius:9px}
+#submitFeedbackBtn:disabled{opacity:.45;cursor:not-allowed}
+</style>
+
+<style id="v272-inline-pickers">
+.inline-picker-panel{margin-top:7px;padding:10px;border:1px solid var(--border);border-radius:14px;background:var(--surface);max-height:230px;overflow-y:auto;position:relative;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.inline-picker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.inline-picker-head strong{font-size:13px}
+.inline-picker-close{width:28px;height:28px;border:0;border-radius:50%;background:var(--surface2);color:var(--text);font-size:20px;line-height:1}
+.inline-picker-options{display:grid;gap:5px}
+.inline-picker-options button{text-align:left;justify-content:flex-start}
+.inline-picker-search{width:100%;margin:0 0 8px}
+</style>
+\n<script src="./app.js?v=2.7.2" defer></script>
 
 <style id="v252-passport-memory-overflow">
 /* v2.6.1 passport contrast, AI memory card and narrow-screen overflow */
