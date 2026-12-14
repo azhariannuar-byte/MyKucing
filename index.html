@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.7.16">
-<link rel="icon" href="./assets/icon-192.png?v=2.7.16">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.16"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.16"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.7.17">
+<link rel="icon" href="./assets/icon-192.png?v=2.7.17">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.17"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.17"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -278,12 +278,22 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
 }
 </style>
 <style id="vet-summary-picker-style">#vetSummaryPicker .care-picker-sheet{max-height:min(78vh,680px);overflow:hidden;display:flex;flex-direction:column}#vetSummaryPickerOptions{overflow-y:auto;max-height:62vh;display:flex;flex-direction:column;gap:8px;padding:4px 2px 10px}.vet-summary-choice{width:100%;min-height:54px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:3px;white-space:normal}.vet-summary-choice small{display:block;font-size:11px;font-weight:400;opacity:.78}.vet-summary-divider{font-size:12px;font-weight:700;color:var(--muted);padding:8px 2px 2px}</style>
+
+<style id="v2717-alert-banner-urgent-match">
+/* Match the Home alert banner to the exact urgent palette used by the “Habis hari ini” countdown pill. */
+.home-alert-banner.urgent{background:rgba(220,38,38,.12)!important;border-color:rgba(220,38,38,.22)!important;color:#DC2626!important}
+.home-alert-banner.urgent .home-alert-text strong{color:#DC2626!important;opacity:1!important;font-weight:800!important}
+.home-alert-banner.urgent .home-alert-check{background:rgba(220,38,38,.12)!important;color:#DC2626!important}
+@media(prefers-color-scheme:dark){.home-alert-banner.urgent{background:rgba(248,113,113,.14)!important;border-color:rgba(248,113,113,.24)!important;color:#F87171!important}.home-alert-banner.urgent .home-alert-text strong,.home-alert-banner.urgent .home-alert-check{color:#F87171!important}}
+[data-theme=dark] .home-alert-banner.urgent{background:rgba(248,113,113,.14)!important;border-color:rgba(248,113,113,.24)!important;color:#F87171!important}
+[data-theme=dark] .home-alert-banner.urgent .home-alert-text strong,[data-theme=dark] .home-alert-banner.urgent .home-alert-check{color:#F87171!important}
+</style>
 </head>
 <body>
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.16" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.17" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -423,7 +433,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="toolbar" style="margin-top:8px"><button class="btn" id="downloadAllCatsVetSummary" type="button">Muat Turun Ringkasan Vet / Download Vet Summary</button></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.16 · Teman Kasih Care Services (<span style="white-space: nowrap;">SSM AS0517732-W</span>)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.17 · Teman Kasih Care Services (<span style="white-space: nowrap;">SSM AS0517732-W</span>)</p>
 </div></div>
 <div class="modal" id="termsModal" aria-hidden="true"><div class="dialog terms-dialog" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
  <div class="toolbar" style="justify-content:flex-end;margin-top:0"><button class="btn" type="button" id="termsLangEN">EN</button><button class="btn" type="button" id="termsLangBM">BM</button></div>
@@ -461,7 +471,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
 .inline-picker-options button{text-align:left;justify-content:flex-start}
 .inline-picker-search{width:100%;margin:0 0 8px}
 </style>
-\n<script src="./app.js?v=2.7.16" defer></script>
+\n<script src="./app.js?v=2.7.17" defer></script>
 
 <style id="v252-passport-memory-overflow">
 /* v2.6.1 passport contrast, AI memory card and narrow-screen overflow */
