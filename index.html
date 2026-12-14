@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.3.1">
-<link rel="icon" href="./assets/icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png"><link rel="icon" type="image/png" href="./assets/icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.3.2">
+<link rel="icon" href="./assets/icon-192.png?v=2.3.2">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.3.2"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.3.2"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -130,6 +130,37 @@ main{width:100%;padding:8px 16px 26px}
 .countdown{font-size:10px;padding:6px 9px;border-radius:999px;white-space:nowrap;background:var(--soft);color:var(--primary);font-weight:750}
 .countdown.overdue{background:color-mix(in srgb,#D97736 14%,var(--surface));color:var(--terracotta)}
 
+
+/* v2.3.2 mobile layout and dashboard components */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+.welcome,.welcome h1,.welcome p{max-width:100%;overflow-wrap:anywhere}
+.home-summary{display:inline-flex;align-items:center;gap:5px;margin:8px 0 17px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:12px;color:var(--muted);font-weight:650}
+.home-summary strong{color:var(--text);font-weight:800}
+.stock-card{padding:14px;display:grid;gap:10px}
+.stock-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.stock-row:last-child{border-bottom:0;padding-bottom:0}
+.stock-row strong{font-size:13px;display:block}
+.stock-row small{font-size:10px;color:var(--muted);display:block;line-height:1.5;overflow-wrap:anywhere}
+.stock-result{font-size:11px;color:var(--primary);font-weight:750;margin-top:3px}
+.stock-row .btn{white-space:nowrap}
+.month-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 12px}
+.month-nav strong{font-size:13px;text-align:center;flex:1}
+.month-nav button{width:34px;height:34px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);font-size:18px}
+.spend-breakdown{display:none}
+.spend-breakdown.open{display:grid}
+.spend-toggle{margin-top:10px;width:100%;justify-content:center}
+.daily-tip-heading{display:flex;align-items:center;gap:8px}
+.daily-tip-heading svg{width:48px;height:28px;stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
+.tip-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;gap:10px;scrollbar-width:none}
+.tip-slider::-webkit-scrollbar{display:none}
+.tip-slide{flex:0 0 100%;scroll-snap-align:start;min-width:0;padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--surface2)}
+.tip-slide strong{font-size:12px;display:block;margin-bottom:7px}
+.tip-slide p{font-size:13px;line-height:1.6;margin:0}
+.tip-dots{display:flex;justify-content:center;gap:10px;padding:10px 0 0}
+.tip-dot{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:var(--line)}
+.tip-dot.active{background:var(--primary);transform:scale(1.2)}
+
 </style>
 </head>
 <body>
@@ -154,18 +185,29 @@ main{width:100%;padding:8px 16px 26px}
 </header>
 <main>
   <section id="panel-home" class="panel active">
-  <section class="welcome"><h1 data-i18n="welcome">Care for every cat, in one place.</h1><p data-i18n="welcomeSub">A simple home for your cats’ everyday care.</p></section>
-  <div class="stats">
-   <div class="stat"><span data-i18n="cats">Cats</span><strong id="statCats">0</strong></div>
-   <div class="stat"><span data-i18n="careDue">Care due</span><strong id="statCare">0</strong></div>
-   <div class="stat"><span data-i18n="monthSpend">This month</span><strong id="statSpend">RM0.00</strong></div>
-  </div>
-  <div class="section-head"><div><h2 data-i18n="upcomingCare">Upcoming Care</h2><p data-i18n="upcomingSub">Your next care dates, based on records you entered.</p></div><button class="btn" data-tab-target="care" data-i18n="viewAll">View all</button></div>
+  <section class="welcome"><h1 data-i18n="welcome">Everything about your little one, in one place.</h1><p data-i18n="welcomeSub">A simple overview of your cats’ everyday care.</p></section>
+  <div class="home-summary"><span data-i18n="totalCats">Total cats :</span><strong id="statCats">0</strong></div>
+  <div class="section-head"><div><h2 data-i18n="stockTitle">Food &amp; Litter Stock</h2><p data-i18n="stockSub">Stock details and estimated finish dates.</p></div><button class="btn" data-tab-target="products" data-i18n="viewAll">View all</button></div>
+  <div class="card stock-card" id="homeStock"></div>
+  <div class="section-head"><div><h2 data-i18n="upcomingCare">Upcoming Health &amp; Care</h2><p data-i18n="upcomingSub">Your next care dates, based on records you entered.</p></div><button class="btn" data-tab-target="care" data-i18n="viewAll">View all</button></div>
   <div id="homeCare" class="list"></div>
-  <div class="section-head"><div><h2 data-i18n="spendBreakdown">This Month’s Spending</h2><p data-i18n="spendBreakdownSub">A quick look at your cat-care expenses.</p></div><button class="btn" data-tab-target="expenses" data-i18n="viewSpend">View spend</button></div>
-  <div class="card home-spend-card"><div class="home-spend-total"><span data-i18n="monthTotal">Month total</span><strong id="homeSpendTotal">RM0.00</strong></div><div id="homeSpendBreakdown" class="spend-breakdown"></div></div>
-  <div class="section-head"><div><h2 data-i18n="dailyTipTitle">Daily Cat Care Tip</h2><p data-i18n="dailyTipSub">Small habits that support everyday wellbeing.</p></div></div>
-  <article class="card daily-tip-card"><span class="tip-kicker" data-i18n="tipOfDay">TIP OF THE DAY</span><p id="dailyTipText"></p><small data-i18n="tipDisclaimer">General educational information only. Ask your veterinarian about your cat’s individual needs.</small></article>
+  <div class="section-head"><div><h2 data-i18n="spendBreakdown">This Month’s Spending</h2><p data-i18n="spendBreakdownSub">A quick look at your cat-care expenses.</p></div></div>
+  <div class="card home-spend-card">
+   <div class="month-nav"><button type="button" data-month-step="-1" aria-label="Previous month">‹</button><strong id="spendMonthLabel">December 2026</strong><button type="button" data-month-step="1" aria-label="Next month">›</button></div>
+   <div class="home-spend-total"><span data-i18n="monthTotal">Month total</span><strong id="homeSpendTotal">RM0.00</strong></div>
+   <button type="button" class="btn spend-toggle" id="spendToggle" aria-expanded="false" data-i18n="showBreakdown">Lihat pecahan ▾</button>
+   <div id="homeSpendBreakdown" class="spend-breakdown"></div>
+  </div>
+  <div class="section-head"><div class="daily-tip-heading"><div><h2 data-i18n="dailyTipTitle">Daily Cat Care Tip</h2></div><svg viewBox="0 0 64 36" aria-hidden="true"><path d="M10 24c-2-5 0-12 5-15l4 5c4-2 9-2 13 0l4-5c5 3 7 10 5 15-2 6-8 9-15 9S12 30 10 24Z"/><path d="M17 19h.5M31 19h.5M22 24c2 2 5 2 7 0M39 29c5 1 9-1 11-5 2-4 1-8-2-10M49 14l5-3M49 14l-1-5M6 28c-3 0-4 2-4 4m3-5c-1-3 1-5 4-5"/></svg></div></div>
+  <article class="card daily-tip-card"><span class="tip-kicker" data-i18n="tipOfDay">TIP OF THE DAY</span>
+   <div class="tip-slider" id="tipSlider">
+    <section class="tip-slide"><strong data-i18n="tipHydration">Hydration</strong><p data-i18n="tipHydrationText"></p></section>
+    <section class="tip-slide"><strong data-i18n="tipParasite">Flea &amp; Deworming Rhythm</strong><p data-i18n="tipParasiteText"></p></section>
+    <section class="tip-slide"><strong data-i18n="tipLitter">Litter Box Hygiene</strong><p data-i18n="tipLitterText"></p></section>
+   </div>
+   <div class="tip-dots" role="group" aria-label="Care tips"><button class="tip-dot active" data-tip-dot="0" aria-label="Hydration"></button><button class="tip-dot" data-tip-dot="1" aria-label="Flea and deworming"></button><button class="tip-dot" data-tip-dot="2" aria-label="Litter hygiene"></button></div>
+   <small data-i18n="tipDisclaimer">General educational information only. Ask your veterinarian about your cat’s individual needs.</small>
+  </article>
  </section>
  <section id="panel-cats" class="panel">
   <div class="section-head"><div><h2 data-i18n="yourCats">Your cat family</h2><p data-i18n="manageCats">Manage profiles and photos.</p></div><button class="btn primary" data-action="add-cat" data-i18n="addCat"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M12 5v14M5 12h14"/></svg>Add cat</button></div>
@@ -231,9 +273,9 @@ main{width:100%;padding:8px 16px 26px}
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.3.1 · Teman Kasih Care Services (SSM AS0517732-W)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.3.2 · Teman Kasih Care Services (SSM AS0517732-W)</p>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="./app.js?v=2.3.1" defer></script>
+<script src="./app.js?v=2.3.2" defer></script>
 </body></html>

@@ -1,13 +1,13 @@
-const CACHE_NAME = 'mykucing-cache-v2.3.1';
+const CACHE_NAME = 'mykucing-cache-v2.3.2';
 const APP_PREFIX = 'mykucing-cache-';
 const CORE = [
   './',
   './index.html',
-  './app.js?v=2.3.1',
-  './manifest.json?v=2.3.1',
+  './app.js?v=2.3.2',
+  './manifest.json?v=2.3.2',
   './assets/mykucing-logo.png',
-  './assets/icon-192.png',
-  './assets/icon-512.png'
+  './assets/icon-192.png?v=2.3.2',
+  './assets/icon-512.png?v=2.3.2'
 ];
 
 self.addEventListener('install', event => {
@@ -26,7 +26,6 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    // Only remove older MyKucing caches. Other GitHub Pages apps may share this origin.
     await Promise.all(names.filter(name => name.startsWith(APP_PREFIX) && name !== CACHE_NAME).map(name => caches.delete(name)));
     await self.clients.claim();
   })());
@@ -35,12 +34,10 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const freshRequest = new Request(request, { cache: 'reload' });
-        const response = await fetch(freshRequest);
+        const response = await fetch(new Request(request, { cache: 'reload' }));
         if (response.ok) {
           const cache = await caches.open(CACHE_NAME);
           await cache.put(request, response.clone());
@@ -52,7 +49,6 @@ self.addEventListener('fetch', event => {
     })());
     return;
   }
-
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
