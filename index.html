@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.7.15">
-<link rel="icon" href="./assets/icon-192.png?v=2.7.15">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.15"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.15"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.7.16">
+<link rel="icon" href="./assets/icon-192.png?v=2.7.16">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.7.16"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.7.16"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -277,12 +277,13 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
  min-height:40px;line-height:1.2;box-sizing:border-box;
 }
 </style>
+<style id="vet-summary-picker-style">#vetSummaryPicker .care-picker-sheet{max-height:min(78vh,680px);overflow:hidden;display:flex;flex-direction:column}#vetSummaryPickerOptions{overflow-y:auto;max-height:62vh;display:flex;flex-direction:column;gap:8px;padding:4px 2px 10px}.vet-summary-choice{width:100%;min-height:54px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:3px;white-space:normal}.vet-summary-choice small{display:block;font-size:11px;font-weight:400;opacity:.78}.vet-summary-divider{font-size:12px;font-weight:700;color:var(--muted);padding:8px 2px 2px}</style>
 </head>
 <body>
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.15" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.7.16" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -420,9 +421,9 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
 <div class="field"><label for="feedbackScreenshot">Sertakan Screenshot * / Attach Screenshot *</label><label class="btn" for="feedbackScreenshot">Pilih Screenshot / Choose Screenshot</label><input id="feedbackScreenshot" type="file" accept="image/*" hidden><div id="feedbackScreenshotPreview" class="feedback-screenshot-preview">Tiada screenshot dipilih / No screenshot selected</div></div>
 <button type="button" class="btn primary" id="submitFeedbackBtn" disabled>Hantar Maklum Balas / Submit Feedback</button><p class="notice" id="feedbackStatus">Screenshot diperlukan sebelum laporan boleh disediakan. / A screenshot is required.</p></section>
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
- <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="toolbar" style="margin-top:8px"><button class="btn" id="downloadAllCatsVetSummary" type="button">Muat Turun Ringkasan Vet (Semua Kucing)</button></div>
+ <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="toolbar" style="margin-top:8px"><button class="btn" id="downloadAllCatsVetSummary" type="button">Muat Turun Ringkasan Vet / Download Vet Summary</button></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.15 · Teman Kasih Care Services (<span style="white-space: nowrap;">SSM AS0517732-W</span>)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.7.16 · Teman Kasih Care Services (<span style="white-space: nowrap;">SSM AS0517732-W</span>)</p>
 </div></div>
 <div class="modal" id="termsModal" aria-hidden="true"><div class="dialog terms-dialog" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
  <div class="toolbar" style="justify-content:flex-end;margin-top:0"><button class="btn" type="button" id="termsLangEN">EN</button><button class="btn" type="button" id="termsLangBM">BM</button></div>
@@ -432,6 +433,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
  <button class="btn primary" id="acceptTermsBtn" type="button" disabled style="width:100%">Mula Guna MyKucing</button>
 </div></div>
 <div class="passport-modal" id="passportModal" aria-hidden="true"><div class="passport-screen" role="dialog" aria-modal="true" aria-label="Cat Passport"><div class="passport-topbar"><button type="button" class="btn" data-passport-close>← <span id="passportCloseText">Tutup</span></button><div class="passport-top-actions"><button type="button" class="btn passport-delete-pill" id="passportDeleteTop" data-passport-delete>Padam</button><button type="button" class="btn primary" id="passportEditTop" data-passport-edit>Edit</button></div></div><div class="passport-hero"><div class="passport-kicker">PASPORT KUCING · MYKUCING</div><div id="passportPhoto" class="passport-photo"><span>MK</span></div><h1 id="passportName">Cat Name</h1><p id="passportBreed">Breed</p><span class="passport-age" id="passportAge">Age</span></div><div class="passport-body"><div class="passport-details-grid"><div class="passport-detail"><small id="passportLabelGender">Jantina</small><strong id="passportGender">—</strong></div><div class="passport-detail"><small id="passportLabelBirthday">Tarikh Lahir</small><strong id="passportBirthday">—</strong></div><div class="passport-detail"><small id="passportLabelNeutered">Status Mandul</small><strong id="passportNeutered">—</strong></div><div class="passport-detail"><small id="passportLabelWeight">Berat Semasa</small><strong id="passportWeight">—</strong></div></div><section class="passport-section"><h3 id="passportHeadingConditions">Keadaan Kesihatan</h3><div class="passport-info-card" id="passportConditions">None recorded</div></section><section class="passport-section"><h3 id="passportHeadingAllergies">Alahan Makanan / Ubat</h3><div class="passport-info-card passport-allergy" id="passportAllergyCard"><span id="passportAllergies">No allergies recorded</span></div></section><section class="passport-section"><h3>Rekod Simptom &amp; Sakit</h3><div class="passport-info-card" id="passportSymptoms">Tiada rekod simptom.</div></section><section class="passport-section" id="passportNotesSection" hidden><h3 id="passportHeadingNotes">Catatan Tambahan</h3><div class="passport-info-card" id="passportNotes"></div></section><section class="passport-section"><h3 id="passportHeadingCertificate">Sijil Baka / Rekod Rasmi</h3><div class="passport-info-card" id="passportCertificate"><p class="notice">No certificate uploaded.</p></div></section><div class="passport-bottom-actions"><button type="button" class="btn" id="downloadVetSummary">Muat Turun Ringkasan Vet</button><button type="button" class="btn" data-passport-memories><span id="passportBottomMemories">Kenangan Kucing Ini</span></button><button type="button" class="btn primary" data-passport-edit><span id="passportBottomEdit">Kemaskini Profil</span></button></div><p class="passport-footer">MYKUCING · TEMAN KASIH CARE SERVICES</p></div></div></div>
+<div class="care-picker-modal" id="vetSummaryPicker" aria-hidden="true"><div class="care-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="vetSummaryPickerTitle"><div class="care-picker-head"><h3 id="vetSummaryPickerTitle">Muat Turun Ringkasan Vet</h3><button type="button" class="close" data-vet-summary-close aria-label="Close">×</button></div><div id="vetSummaryPickerOptions" class="care-picker-options"></div></div></div>
 <div class="care-picker-modal" id="carePickerModal" aria-hidden="true"><div class="care-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="carePickerTitle"><div class="care-picker-head"><h3 id="carePickerTitle">Choose</h3><button type="button" class="close" data-picker-close aria-label="Close">×</button></div><div id="carePickerOptions" class="care-picker-options"></div></div></div>
 <div class="care-photo-viewer" id="carePhotoViewer" aria-hidden="true"><button type="button" class="close" data-care-photo-close aria-label="Close">×</button><img id="carePhotoViewerImage" alt="Care record photo"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -459,7 +461,7 @@ body, button{font-variant-ligatures:none;font-feature-settings:"liga" 0;}</style
 .inline-picker-options button{text-align:left;justify-content:flex-start}
 .inline-picker-search{width:100%;margin:0 0 8px}
 </style>
-\n<script src="./app.js?v=2.7.15" defer></script>
+\n<script src="./app.js?v=2.7.16" defer></script>
 
 <style id="v252-passport-memory-overflow">
 /* v2.6.1 passport contrast, AI memory card and narrow-screen overflow */
