@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const APP_VERSION = '2.4.8';
+const APP_VERSION = '2.4.9';
 const TERMS_KEY='mykucing_terms_accepted_v1';
 let termsLanguage='bm';
 const DB_NAME='mykucing_local_v2', DB_VERSION=1, STORE_NAME='records';
@@ -277,7 +277,7 @@ async function renderUnsafe(){
   else if(!isRestock&&dueDays===0){tone='warning';priority=2;message=lang==='bm'?'perlu hari ini':'due today';}
   if(!tone)return null;
   let label=item.title||item.type||t('careRecord');
-  if(isRestock){const product=products.find(p=>p.id===item.autoRestockProductId);if(product){const rawType=String(product.type||'').toLowerCase();const type=rawType.includes('dry')?t('dryFood'):rawType.includes('wet')?t('wetFood'):rawType.includes('litter')?t('catLitter'):(product.type||(lang==='bm'?'Stok':'Stock'));const descriptor=product.brand||product.name;label=descriptor?`${type} (${descriptor})`:type;}else label=String(label).replace(/^Restock:\s*/i,'');}
+  if(isRestock){const product=products.find(p=>p.id===item.autoRestockProductId);if(product){const rawType=String(product.type||'').toLowerCase();label=rawType.includes('dry')?t('dryFood'):rawType.includes('wet')?t('wetFood'):rawType.includes('litter')?t('catLitter'):(product.type||(lang==='bm'?'Stok':'Stock'));}else label=String(label).replace(/^Restock:\s*/i,'');}
   return {item,tone,message,label,priority};
  }).filter(Boolean).sort((a,b)=>a.priority-b.priority);
  const alertBanner=$('#homeAlertBanner');
