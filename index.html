@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="MyKucing — a simple cat-care companion by Teman Kasih Care Services.">
-<link rel="manifest" href="./manifest.json?v=2.3.4">
-<link rel="icon" href="./assets/icon-192.png?v=2.3.4">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.3.4"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.3.4"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json?v=2.3.5">
+<link rel="icon" href="./assets/icon-192.png?v=2.3.5">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-192.png?v=2.3.5"><link rel="icon" type="image/png" href="./assets/icon-192.png?v=2.3.5"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MyKucing 2.0</title>
 <style>
 :root{
@@ -165,13 +165,30 @@ html,body{max-width:100%;overflow-x:hidden}
 .tip-dot{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:var(--line)}
 .tip-dot.active{background:var(--primary);transform:scale(1.2)}
 
+
+/* v2.3.5 cat family strip and product photo capture */
+.cat-family-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0;margin:8px 0 17px;padding:8px 10px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.cat-avatar-scroll{display:flex;align-items:center;gap:10px;min-width:0;flex:1;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.cat-avatar-scroll::-webkit-scrollbar{display:none}
+.cat-avatar-item{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0;max-width:112px}
+.cat-avatar{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--soft);color:var(--primary);font-size:13px;font-weight:800}
+.cat-avatar img{width:100%;height:100%;object-fit:cover}
+.cat-avatar-item small{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:var(--text);font-weight:650}
+.cat-count-pill{flex:0 0 auto;border:1px solid var(--border);border-radius:999px;background:var(--surface2);padding:6px 9px;font-size:10px;font-weight:800;white-space:nowrap;color:var(--text)}
+.cat-strip-empty{font-size:11px;color:var(--muted)}
+.product-photo-capture{display:grid;gap:8px;margin:0 0 14px}
+.photo-capture-btn{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 14px;border:1px dashed var(--primary);border-radius:13px;background:var(--surface2);color:var(--primary);font-size:13px;font-weight:750;text-align:center;cursor:pointer}
+.product-photo-preview{min-height:52px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;background:var(--surface2);overflow:hidden;color:var(--muted);font-size:11px}
+.product-photo-preview img{display:block;max-width:100%;max-height:160px;object-fit:contain}
+.product-list-thumb{width:42px;height:42px;flex:0 0 42px;border-radius:9px;object-fit:cover;border:1px solid var(--line)}
+
 </style>
 </head>
 <body>
 <div class="app-shell">
 <header class="app-header">
  <div class="brand">
-  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.3.4" alt="MyKucing logo"></span>
+  <span class="brand-badge"><img src="./assets/mykucing-logo.png?v=2.3.5" alt="MyKucing logo"></span>
   <div class="brand-copy"><strong>MyKucing</strong><small data-i18n="tagline">Every cat deserves to be cared for.</small></div>
  </div>
  <div class="header-actions">
@@ -190,7 +207,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <main>
   <section id="panel-home" class="panel active">
   <section class="welcome"><h1 data-i18n="welcome">Everything About Your Cat Here</h1></section>
-  <div class="home-summary"><span data-i18n="totalCats">Total cats :</span><strong id="statCats">0</strong></div>
+  <div class="cat-family-strip" id="catFamilyStrip" aria-label="Cat family"><div class="cat-avatar-scroll"></div><span class="cat-count-pill">0 / 20 cats</span></div>
   <div class="section-head"><div><h2 data-i18n="upcomingCare">Upcoming Health &amp; Care</h2><p data-i18n="upcomingSub">Your next care dates, based on records you entered.</p></div><button class="btn" data-tab-target="care" data-i18n="viewAll">View all</button></div>
   <div id="homeCare" class="list"></div>
   <div class="section-head"><div><h2 data-i18n="spendBreakdown">This Month’s Spending</h2><p data-i18n="spendBreakdownSub">A quick look at your cat-care expenses.</p></div></div>
@@ -273,9 +290,9 @@ html,body{max-width:100%;overflow-x:hidden}
  <div class="field"><label data-i18n="languageLabel">Language / Bahasa</label><div class="toolbar"><button class="btn" id="langEN" type="button">English</button><button class="btn" id="langBM" type="button">Bahasa Melayu</button></div></div>
  <div class="toolbar"><button class="btn" id="exportBtn" data-i18n="exportData">Export backup</button><label class="btn" for="importFile" data-i18n="importData">Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div>
  <p class="notice" data-i18n="localNotice">Your cat records are stored in this browser on this device. Export a backup regularly. Clearing browser data can remove local records.</p>
- <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.3.4 · Teman Kasih Care Services (SSM AS0517732-W)</p>
+ <p class="notice"><span data-i18n="afterSales">After-sales support: temankasihcare@gmail.com</span><br>Version 2.3.5 · Teman Kasih Care Services (SSM AS0517732-W)</p>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="./app.js?v=2.3.4" defer></script>
+<script src="./app.js?v=2.3.5" defer></script>
 </body></html>
