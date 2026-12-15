@@ -1,0 +1,41 @@
+MyKucing v2.4.4 — AI feature setup
+=================================
+
+AI endpoint
+-----------
+The app calls the deployed Teman Kasih Care Worker:
+https://mykalori-api.temankasihcare.workers.dev/
+
+Authentication
+--------------
+MyKucing AI uses its separate MK- activation code. It does not use the
+TKC commercial-format key field. Enter the valid MK- code in Settings under
+“MyKucing AI Access Code”, then tap “Save MyKucing AI code”. The code is stored
+in this browser's localStorage under mykucing_ai_code_v1. The app never stores
+or exposes the Gemini API key.
+
+Features connected
+------------------
+- Cat profile: estimate likely breed/mix and an age range from a cat photo.
+- Product form: capture or select up to four label photos, analyse them together,
+  and save the photos and structured explanation with the product record.
+- Food & Litter page: select up to four photos and receive a plain-language
+  label explanation.
+- Expenses page: scan a receipt or Shopee screenshot, review merchant/date/total,
+  then transfer the extracted values into the editable expense form.
+
+Important limitations
+---------------------
+- AI results are estimates, not veterinary diagnosis or confirmed product facts.
+- The model must report missing or unreadable details rather than invent them.
+- Receipt dates/totals that cannot be read are left blank and require manual review.
+- AI requests require internet access, a valid active MK- code, and a working
+  deployed Worker with GEMINI_API_KEY configured.
+- No Cloudflare deployment or live device test was performed as part of this ZIP.
+
+Data preservation
+-----------------
+The existing IndexedDB database name, version, object store and existing record
+IDs are unchanged. Existing single product photo fields remain supported; new
+product records additionally store photos[] and labelAnalysis. Cat AI estimates
+are stored as optional aiBreedEstimate and aiAgeEstimate properties.
